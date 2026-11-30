@@ -452,6 +452,7 @@ dialog{border-radius:30px;background:rgba(242,242,242,.86);-webkit-backdrop-filt
     <div class="tools">
       <button class="btn line sm" id="btnScreen">Yleisönäyttö</button>
       <button class="btn line sm" id="btnFull">Koko näyttö</button>
+      <button class="btn line sm" id="btnEnd" title="Lopeta peli tähän ja näytä tulokset (T)">Tulokset 🏆</button>
       <button class="btn line sm" id="btnBack">Lopeta</button>
     </div>
   </div>
@@ -1259,6 +1260,7 @@ function render(fresh){
   $('#btnCorrect').disabled = G.solved; $('#btnWrong').disabled = G.solved; $('#btnSolve').disabled = G.solved;
   $('#btnUndo').disabled = !hist.length;
   $('#btnNext').firstChild.textContent = G.pos+1 >= G.order.length ? 'Tulokset 🏆 ' : 'Seuraava → ';
+  { const e = $('#btnEnd'); if (e) e.style.display = G.finished || G.pos+1 >= G.order.length ? 'none' : ''; }
   saveGame(); broadcast();
 }
 // sana pysyy yhdellä rivillä: fonttia pienennetään, kunnes se mahtuu ruutuun
@@ -1395,6 +1397,9 @@ if (bc && !IS_SCREEN) bc.addEventListener('message', ({data}) => {
 $('#btnStart').onclick = $('#btnStart2').onclick = () => { ac(); startGame(); };
 $('#navPlay').onclick = e => { e.preventDefault(); ac(); startGame(); };
 $('#btnResume').onclick = () => { ac(); resumeGame(); };
+function endEarly(){ if (G.finished) return; const n = G.pos + (G.solved ? 1 : 0);
+  if (!confirm('Lopetetaanko peli tähän ja lasketaan pisteet? (' + n + ' / ' + G.order.length + ' biisiä pelattu)')) return; snap(); finish(); }
+$('#btnEnd').onclick = endEarly;
 $('#btnBack').onclick = () => { if (!G.finished && !confirm('Lopetetaanko peli? Voit jatkaa sitä myöhemmin etusivulta.')) return; stopAll(); stopTimer(); $('#game').style.display='none'; document.getElementById('setup').style.display='block'; renderList(); };
 $('#btnScreen').onclick = () => window.open(location.pathname + '?view=screen', 'lataamo-bum-screen', 'width=1280,height=760');
 $('#btnFull').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); };
@@ -1413,7 +1418,7 @@ document.addEventListener('keydown', e => {
   if ($('#final').classList.contains('show')) return;
   if (/^[1-6]$/.test(k) && +k <= G.open.length) reveal(+k-1);
   else if (k==='o') correct(); else if (k==='v') wrong(); else if (k==='s') play(); else if (k==='m') playMelody();
-  else if (k==='r') solve(); else if (k==='n') next(); else if (k==='f') $('#btnFull').click(); else if (k==='h') $('#hostCard').classList.toggle('hidden');
+  else if (k==='r') solve(); else if (k==='n') next(); else if (k==='t') endEarly(); else if (k==='f') $('#btnFull').click(); else if (k==='h') $('#hostCard').classList.toggle('hidden');
   else if (k===' '){ e.preventDefault(); snap(); G.active = 1-G.active; sfx.turn(); render(); }
 });
 
@@ -1425,7 +1430,7 @@ function refreshSettingsUI(){
 applyTitle(); renderPts(); renderBoxesSeg(); renderDiffSeg(); renderList();
 
 /* ===== Nettiversio: pelkkä pelaaminen, salattu biisilista ===== */
-const PACK = { salt:'1ZYz52RVv8YUIclYfkN3rw==', iv:'kMgG6812vMuyVFkk', data:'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' };
+const PACK = { salt:'Rl1H5/CGTEs3raxekrZHEA==', iv:'FWpIi4C41sXibKKW', data:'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' };
 const ub = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function unlock(pw){
   const k0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
@@ -1437,7 +1442,7 @@ function renderList(){
   const n = S.songs.length;
   $('#songList').innerHTML = '<div class="webinfo"><div class="big grad-text">' + n + '</div><div>biisiä valmiina</div></div>'
    + '<div class="webinfo keys"><h3>Näppäimet juontajalle</h3><dl>'
-   + [['1–6','avaa ruutu'],['O','oikein'],['V','väärin'],['S','soita pätkä'],['M','melodia ilman laulua'],['R','näytä ratkaisu'],['N','seuraava biisi'],['Välilyönti','vaihda vuoro'],['H','piilota vihjekortti'],['F','koko näyttö'],['Ctrl+Z','kumoa']]
+   + [['1–6','avaa ruutu'],['O','oikein'],['V','väärin'],['S','soita pätkä'],['M','melodia ilman laulua'],['R','näytä ratkaisu'],['N','seuraava biisi'],['T','lopeta tähän ja näytä tulokset'],['Välilyönti','vaihda vuoro'],['H','piilota vihjekortti'],['F','koko näyttö'],['Ctrl+Z','kumoa']]
        .map(([a,b]) => '<dt>' + a + '</dt><dd>' + b + '</dd>').join('') + '</dl></div>';
   const g = store.load(LS_GAME); $('#btnResume').style.display = g && g.order && g.order.length && !g.finished ? '' : 'none';
 }
