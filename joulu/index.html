@@ -1,0 +1,1540 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lataamo BUM!</title>
+<link rel="icon" href="../assets/lataamo-brandmark.svg">
+<style>
+/* Lataamo.fi:n omat fonttitiedostot (samat leikkaukset kuin sivustolla), toimivat myös ilman verkkoa */
+@font-face{font-family:"Big Shoulders";font-weight:400;font-style:normal;font-display:swap;src:url("../assets/fonts/Big_Shoulders-regular.woff2") format("woff2")}
+@font-face{font-family:"Big Shoulders";font-weight:700;font-style:normal;font-display:swap;src:url("../assets/fonts/Big_Shoulders-700.woff2") format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:400;font-style:normal;font-display:swap;src:url("../assets/fonts/Montserrat-regular.woff2") format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:500;font-style:normal;font-display:swap;src:url("../assets/fonts/Montserrat-500.woff2") format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:700;font-style:normal;font-display:swap;src:url("../assets/fonts/Montserrat-700.woff2") format("woff2")}
+:root{
+  --orange:#FF5500; --violet:#A224FF; --pink:#FC65DF; --peach:#F39F7D;
+  --ink:#323232; --ink2:#404040; --paper:#F2F2F2; --white:#fff;
+  --stage:#0C0910; --stage2:#16101D; --line:rgba(255,255,255,.12); --line-d:rgba(50,50,50,.14);
+  --red:#E3173E; --ok:#1FCB74;
+  --grad:linear-gradient(120deg,#FF5500 0%,#A224FF 100%);
+  --t1:#A224FF; --t2:#FF5500;
+  --display:"Big Shoulders",Impact,"Arial Narrow",sans-serif;
+  --sans:Montserrat,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--sans);color:var(--ink2);background:var(--paper);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+.display{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:-1px;line-height:.92}
+.eyebrow{font-weight:700;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brandmark{width:46px;height:46px;display:block;flex:none}
+
+/* napit – suorat kulmat kuten sivustolla */
+.btn{display:inline-flex;align-items:center;gap:.55em;border:0;cursor:pointer;padding:.95em 1.5em;font-weight:700;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--ink);transition:transform .12s,filter .2s,background .2s,box-shadow .2s;border-radius:0;white-space:nowrap}
+.btn:hover{filter:brightness(1.1)} .btn:active{transform:translateY(1px)}
+.btn.grad{background:var(--grad);box-shadow:0 10px 30px -10px rgba(162,36,255,.6)}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.ok{background:var(--ok);color:#03200f} .btn.red{background:var(--red)}
+.btn.sm{padding:.65em 1em;font-size:.72rem}
+.btn:disabled{opacity:.3;cursor:default;filter:none;transform:none}
+.kbd{display:inline-block;min-width:1.6em;padding:.1em .4em;border:1px solid currentColor;opacity:.55;font-size:.68rem;text-align:center;margin-left:.2em}
+
+input,select,textarea{width:100%;padding:.85em 1em;border:2px solid var(--line-d);background:#fff;color:var(--ink);border-radius:0;outline:none;transition:border-color .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--violet)}
+label.f{display:block;font-weight:700;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin:1.1em 0 .45em;color:var(--ink)}
+.check{display:flex;align-items:center;gap:.7em;font-weight:500;font-size:.9rem;color:var(--ink);cursor:pointer;margin:.55em 0}
+.check input{width:20px;height:20px;accent-color:var(--violet);margin:0}
+
+/* ---------------- yläpalkki ---------------- */
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;padding:14px clamp(16px,4vw,48px);background:rgba(12,9,16,.82);backdrop-filter:blur(12px);color:var(--paper);border-bottom:1px solid var(--line)}
+.nav .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
+.nav .brand b{font-family:var(--display);font-size:1.7rem;font-weight:700;letter-spacing:-.5px;text-transform:uppercase}
+.nav .links{margin-left:auto;display:flex;gap:24px;align-items:center}
+.nav .links a{color:var(--paper);text-decoration:none;font-weight:500;text-transform:uppercase;font-size:.9rem;letter-spacing:.06em;opacity:.85}
+.nav .links a:hover{opacity:1}
+@media (max-width:760px){.nav .links a{display:none}}
+
+/* ---------------- etusivu ---------------- */
+.hero{position:relative;overflow:hidden;color:var(--paper);background:var(--stage);padding:clamp(70px,11vw,150px) clamp(16px,4vw,48px) clamp(60px,8vw,110px)}
+.stagebg{position:absolute;inset:0;pointer-events:none;
+  background:
+   radial-gradient(60% 70% at 18% 0%,rgba(162,36,255,.55),transparent 60%),
+   radial-gradient(45% 60% at 92% 10%,rgba(255,85,0,.45),transparent 60%),
+   radial-gradient(70% 60% at 50% 120%,rgba(252,101,223,.25),transparent 60%),
+   linear-gradient(180deg,#120B1A 0%,#0C0910 100%)}
+.stagebg::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:
+   conic-gradient(from 200deg at 20% -10%,transparent 0 8deg,rgba(255,255,255,.07) 10deg 14deg,transparent 16deg 30deg,rgba(255,255,255,.05) 32deg 35deg,transparent 37deg),
+   conic-gradient(from 150deg at 85% -10%,transparent 0 10deg,rgba(255,180,120,.07) 12deg 16deg,transparent 18deg 32deg,rgba(255,255,255,.05) 34deg 37deg,transparent 39deg);
+   animation:beams 9s ease-in-out infinite alternate}
+@keyframes beams{to{transform:translateX(3%) rotate(1.5deg)}}
+.stagebg::after{content:"";position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-inner{position:relative;max-width:1240px;margin:0 auto}
+.bgvid{position:absolute;pointer-events:none;object-fit:cover}
+.hero .bgvid{top:0;right:0;width:54%;height:100%;object-position:50% 50%;opacity:.9;mix-blend-mode:screen;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
+#game .bgvid{position:fixed;inset:0;width:100%;height:100%;opacity:.22;filter:saturate(1.1);z-index:0}
+@media (max-width:860px){.hero .bgvid{width:100%;opacity:.35}}
+.hero h1{font-size:clamp(4.2rem,13vw,11rem);margin:.15em 0 .1em;letter-spacing:-3px}
+.hero .lead{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:640px;line-height:1.55;opacity:.9}
+.hero .lead b{font-weight:700}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:64px;background:var(--line);border:1px solid var(--line)}
+.steps > div{background:rgba(12,9,16,.6);padding:20px 22px}
+.steps .n{font-family:var(--display);font-weight:700;font-size:2.4rem;line-height:1}
+.steps p{margin:.35em 0 0;font-size:.88rem;line-height:1.5;opacity:.8}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+
+.section{padding:clamp(56px,8vw,100px) clamp(16px,4vw,48px)}
+.wrap{max-width:1240px;margin:0 auto}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head h2{font-size:clamp(2.8rem,6vw,5.3rem);color:var(--ink);margin:.1em 0 0;letter-spacing:-1.5px}
+.cols{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(20px,3vw,40px);align-items:start}
+@media (max-width:980px){.cols{grid-template-columns:1fr}}
+
+.songs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.song{background:#fff;border:1px solid var(--line-d);display:flex;flex-direction:column;position:relative;transition:transform .2s,box-shadow .2s}
+.song:hover{transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(0,0,0,.35)}
+.song .bar{height:6px;background:var(--grad)}
+.song .body{padding:18px 18px 14px;flex:1}
+.song .meta{display:flex;justify-content:space-between;align-items:center;color:var(--violet)}
+.song .meta .src.file{color:var(--orange)}
+.song h3{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:2rem;line-height:.95;color:var(--ink);margin:.35em 0 .15em;letter-spacing:-.5px;word-break:break-word}
+.song .artist{font-size:.9rem;color:#777}
+.song .words{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.song .words span{font-size:.75rem;font-weight:700;padding:.35em .55em;background:var(--paper);color:var(--ink)}
+.song .words span.r{background:var(--red);color:#fff}
+.song .words span i{font-style:normal;opacity:.45;margin-right:.35em}
+.song .actions{display:flex;border-top:1px solid var(--line-d)}
+.song .actions button{flex:1;background:none;border:0;padding:.8em .3em;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+.song .actions button+button{border-left:1px solid var(--line-d)}
+.song .actions button:hover{background:var(--paper)}
+.song .warn{position:absolute;top:14px;right:14px;background:var(--red);color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.1em;padding:.3em .55em}
+.quick{background:#fff;border:1px solid var(--line-d);padding:18px 18px 18px 23px;margin-bottom:18px;position:relative}
+.quick::before,.autobox::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--grad)}
+.autobox{margin-top:18px;padding:16px 18px 16px 23px;background:#fff;border:1px solid var(--line-d);position:relative}
+.batchlog{margin-top:12px;max-height:260px;overflow:auto;border-top:1px solid var(--line-d);font-size:.85rem}
+.batchlog div{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--line-d);align-items:baseline}
+.batchlog b{font-weight:700;color:var(--ink);flex:1;min-width:0}
+.batchlog span{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.batchlog .ok{color:#14945a}.batchlog .warn{color:var(--orange)}.batchlog .skip{color:#999}.batchlog .err{color:var(--red)}
+.song .check{position:absolute;top:14px;right:14px;background:var(--orange);color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.1em;padding:.3em .55em}
+.add-card{border:2px dashed rgba(50,50,50,.25);background:transparent;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:var(--ink);transition:border-color .2s,background .2s}
+.add-card:hover{border-color:var(--violet);background:#fff}
+.add-card .plus{font-family:var(--display);font-size:4rem;line-height:.8}
+.panel{background:#fff;border:1px solid var(--line-d);padding:26px}
+.panel h3{font-family:var(--display);text-transform:uppercase;font-size:2.2rem;color:var(--ink);margin:0;letter-spacing:-.5px}
+.teamrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.teamrow .sw{height:6px;margin-bottom:-2px}
+.ptsgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.ptsgrid input{text-align:center;padding:.7em .2em;font-weight:700}
+.ptsgrid small{display:block;text-align:center;font-size:.62rem;font-weight:700;letter-spacing:.08em;color:#888;margin-top:4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+footer{background:var(--stage);color:var(--paper);padding:34px clamp(16px,4vw,48px);display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:.85rem}
+footer .grow{flex:1}
+
+/* ---------------- PELI ---------------- */
+#game{display:none;min-height:100vh;position:relative;color:var(--paper);background:var(--stage);overflow:hidden}
+#game .stagebg{position:fixed}
+.g-top{position:relative;z-index:3;display:flex;align-items:center;gap:16px;padding:14px clamp(16px,3vw,40px);border-bottom:1px solid var(--line)}
+.g-top .brand{display:flex;align-items:center;gap:12px}
+.g-top .brand b{font-family:var(--display);font-weight:700;font-size:1.6rem;text-transform:uppercase}
+.g-top .counter{margin-left:auto;font-weight:700;letter-spacing:.16em;font-size:.75rem;text-transform:uppercase;opacity:.75}
+.g-top .tools{display:flex;gap:8px}
+.g-main{position:relative;z-index:2;max-width:1560px;margin:0 auto;padding:clamp(14px,2.4vw,30px) clamp(16px,3vw,40px) 140px}
+.board{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(10px,2vw,26px);align-items:stretch}
+.team{position:relative;padding:18px 22px 16px;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:background .35s,border-color .35s,transform .35s}
+.team::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--tc)}
+.team.t0{--tc:var(--t1)} .team.t1{--tc:var(--t2);text-align:right}
+.team .lab{display:flex;align-items:center;gap:10px}
+.team.t1 .lab{justify-content:flex-end}
+.team .name{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(1.4rem,2.4vw,2.2rem);letter-spacing:-.3px;line-height:1}
+.team .score{font-family:var(--display);font-weight:700;font-size:clamp(3.6rem,7vw,6.4rem);line-height:.9;margin-top:6px;font-variant-numeric:tabular-nums}
+.team .pill{font-size:.62rem;font-weight:700;letter-spacing:.18em;padding:.4em .7em;background:var(--tc);color:#fff;opacity:0;transform:scale(.8);transition:.3s}
+.team.active{background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 22%,transparent),rgba(255,255,255,.03));border-color:color-mix(in srgb,var(--tc) 60%,transparent);transform:translateY(-3px)}
+.team.active .pill{opacity:1;transform:none}
+.team .adj{display:flex;gap:6px;margin-top:10px}
+.team.t1 .adj{justify-content:flex-end}
+.team .adj button{background:transparent;border:1px solid var(--line);color:var(--paper);font-weight:700;font-size:.7rem;padding:.4em .7em;cursor:pointer}
+.team .adj button:hover{border-color:var(--paper)}
+.worth{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 clamp(6px,1.5vw,24px);min-width:120px}
+.worth .v{font-family:var(--display);font-weight:700;font-size:clamp(3rem,5.4vw,5rem);line-height:.9}
+.worth .eyebrow{font-size:.62rem;opacity:.65}
+
+.boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.4vw,22px);margin:clamp(22px,3.5vw,44px) 0 0;perspective:1400px}
+.box{aspect-ratio:3/4;position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.85,.25,1.15)}
+.box:hover:not(.open){transform:translateY(-4px)}
+.box.open{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transition:opacity 0s .25s}
+.box .back{opacity:0} .box.open .back{opacity:1} .box.open .front{opacity:0}
+.front{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 60px -30px rgba(0,0,0,.8)}
+.front::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--grad)}
+.front::after{content:"";position:absolute;inset:-30% -80%;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.10) 50%,transparent 58%);transform:translateX(-60%);animation:sheen 6s ease-in-out infinite}
+.box:nth-child(2) .front::after{animation-delay:.3s}.box:nth-child(3) .front::after{animation-delay:.6s}.box:nth-child(4) .front::after{animation-delay:.9s}.box:nth-child(5) .front::after{animation-delay:1.2s}
+@keyframes sheen{0%,62%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.front .num{font-family:var(--display);font-weight:700;padding:.06em .14em;font-size:clamp(5rem,13vw,13rem);line-height:.8;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 30px rgba(162,36,255,.35))}
+.front .eyebrow{position:absolute;bottom:14%;font-size:.62rem;opacity:.5}
+.front .peek{position:absolute;bottom:5%;font-size:.8rem;font-weight:700;opacity:.4;letter-spacing:.04em}
+.front .peek.r{color:#FF6B85}
+.back{transform:rotateY(180deg);background:var(--paper);color:var(--ink);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.back::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--grad)}
+.back.redbg{background:var(--red);color:#fff}
+.back.redbg::before{background:#fff;opacity:.6}
+.back .n{position:absolute;top:16px;left:18px;font-family:var(--display);font-weight:700;font-size:1.8rem;opacity:.3}
+.boxes.six .back .word{font-size:clamp(1.3rem,3.4vw,3.6rem)}
+.boxes.six .front .num{font-size:clamp(4rem,10.5vw,11rem)}
+.boxes.many .back .word{font-size:clamp(1rem,2.6vw,2.8rem)}
+.boxes.many .front .num{font-size:clamp(3rem,7.5vw,8rem)}
+.back .word{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:-.5px;font-size:clamp(1.6rem,4.2vw,4.4rem);line-height:.92;text-align:center;padding:0 10px;white-space:nowrap;word-break:normal;overflow-wrap:normal;max-width:100%}
+.back .flag{position:absolute;bottom:16px;font-size:.62rem;font-weight:700;letter-spacing:.18em}
+
+.timer{height:6px;margin-top:22px;background:rgba(255,255,255,.08);position:relative;overflow:hidden;opacity:0;transition:opacity .3s}
+.timer.on{opacity:1}
+.timer i{position:absolute;inset:0;background:var(--grad);transform-origin:left;transform:scaleX(1)}
+.timer.low i{background:var(--red)}
+.timer-num{position:absolute;right:0;margin-top:8px;font-family:var(--display);font-weight:700;font-size:1.6rem;opacity:0;transition:opacity .3s}
+.timer.on + .timer-num{opacity:.9}
+.hostcard{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:22px;padding:14px 18px 14px 22px;background:rgba(255,255,255,.06);border:1px solid var(--line);position:relative}
+.hostcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grad)}
+.hostcard.hidden{display:none}
+.hostcard .eyebrow{font-size:.6rem;opacity:.6}
+.hc-song{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1;margin-top:4px}
+.hc-song small{font-family:var(--sans);font-weight:500;text-transform:none;font-size:.95rem;opacity:.75;margin-left:.5em}
+.hc-hint{margin-top:6px;font-size:1rem;opacity:.9}
+.hc-hint:empty{display:none}
+.hc-key{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.45;white-space:nowrap}
+.answer{min-height:96px;margin-top:34px;text-align:center}
+.answer .reveal{display:inline-block;animation:pop .6s cubic-bezier(.2,.9,.3,1.35)}
+.answer .reveal .eyebrow{opacity:.7}
+.answer .reveal .t{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(2.4rem,5vw,4.6rem);line-height:.95;letter-spacing:-1px}
+.answer .reveal .a{font-size:1rem;opacity:.8;margin-top:4px}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.player{width:min(380px,90vw);margin:22px auto 0;aspect-ratio:16/9;background:#000;position:relative;border:1px solid var(--line);display:none}
+.player.unveil{display:block}
+.player #yt,.player iframe{width:100%;height:100%;display:block}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:14px 16px;background:linear-gradient(0deg,rgba(12,9,16,.96) 40%,rgba(12,9,16,0));}
+.dock .sep{width:1px;background:var(--line);margin:0 6px}
+.dock .btn{font-size:.72rem}
+.toast{position:fixed;left:50%;top:44%;z-index:60;transform:translate(-50%,-50%) scale(.7);pointer-events:none;opacity:0;transition:all .35s cubic-bezier(.2,.9,.3,1.4);font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(3rem,10vw,9rem);letter-spacing:-2px;white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.screen-mode .hostcard,.screen-mode .dock,.screen-mode .team .adj,.screen-mode .g-top .tools,.screen-mode .g-top .counter,.screen-mode .player,.screen-mode .front .peek{display:none!important}
+.screen-mode .g-main{padding-bottom:40px}
+
+/* aloitusruutu ja loppuruutu */
+.overlay{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:var(--paper);background:rgba(12,9,16,.92);backdrop-filter:blur(6px)}
+.overlay.show{display:flex}
+.splash .mark{width:min(26vw,220px);height:auto;animation:markIn 1.1s cubic-bezier(.2,.9,.3,1.3) both;box-shadow:0 30px 90px -20px rgba(162,36,255,.7)}
+.splash h1{font-size:clamp(4rem,14vw,12rem);margin:.18em 0 0;letter-spacing:-3px;animation:titleIn .9s .35s cubic-bezier(.2,.9,.3,1.2) both}
+.splash .eyebrow{margin-top:16px;opacity:.7;animation:fade .8s 1s both}
+.splash .skip{position:absolute;bottom:28px;font-size:.72rem;opacity:.5;letter-spacing:.14em;text-transform:uppercase}
+@keyframes markIn{from{transform:scale(.2) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes titleIn{from{transform:translateY(40px) scale(.9);opacity:0;letter-spacing:10px}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:.7}}
+.final h2{font-size:clamp(3.6rem,11vw,9rem);margin:.1em 0}
+.final .scores{display:flex;gap:clamp(20px,6vw,90px);margin:26px 0 34px}
+.final .scores div{min-width:180px}
+.final .scores .s{font-family:var(--display);font-weight:700;font-size:clamp(4rem,9vw,7rem);line-height:.9}
+.final .scores .nm{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:1.6rem}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:45}
+
+/* ---------------- editori ---------------- */
+dialog{border:0;border-radius:0;padding:0;width:min(980px,96vw);max-height:94vh;background:var(--paper);color:var(--ink2);box-shadow:0 40px 120px rgba(0,0,0,.55)}
+dialog::backdrop{background:rgba(12,9,16,.75);backdrop-filter:blur(4px)}
+.dlg-top{background:var(--stage);color:var(--paper);padding:20px 26px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2}
+.dlg-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--grad)}
+.dlg-top h2{font-family:var(--display);text-transform:uppercase;font-size:2.4rem;margin:0;letter-spacing:-.5px}
+.dlg-body{padding:6px 26px 26px;overflow:auto;max-height:calc(94vh - 84px)}
+.seg{display:inline-flex;border:2px solid var(--ink)}
+.seg button{border:0;background:transparent;padding:.7em 1.2em;font-weight:700;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--ink);color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.prev{background:#000;aspect-ratio:16/9;margin-top:14px;position:relative}
+.prev #edYt,.prev iframe{width:100%;height:100%;display:block}
+.prev audio{position:absolute;left:12px;right:12px;bottom:12px;width:calc(100% - 24px)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;max-height:200px;overflow:auto}
+.chip{padding:.45em .65em;background:#fff;border:1px solid var(--line-d);cursor:pointer;font-weight:500;font-size:.88rem;user-select:none;transition:border-color .15s}
+.chip:hover{border-color:var(--violet)}
+.chip.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.sel.r{background:var(--red);border-color:var(--red)}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.five .w{background:#fff;border:1px solid var(--line-d);display:flex;flex-direction:column}
+.five .w::before{content:"";height:4px;background:var(--grad)}
+.five .w.r{background:var(--red);color:#fff}
+.five .w.r::before{background:#fff;opacity:.5}
+.five .w .lab{font-family:var(--display);font-weight:700;font-size:1.6rem;text-align:center;opacity:.35;margin-top:6px}
+.five .w input{border:0;background:transparent;color:inherit;text-align:center;font-weight:700;padding:.4em .3em .6em}
+.five .w button{border:0;border-top:1px solid var(--line-d);background:transparent;color:inherit;padding:.6em;font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.five .w.r button{border-top-color:rgba(255,255,255,.3)}
+.hint{font-size:.82rem;color:#777;line-height:1.5;margin:.6em 0 0}
+@media (max-width:640px){.five{grid-template-columns:repeat(5,minmax(0,1fr))}.five .w input{font-size:.75rem}}
+.intro{background:#000;z-index:45}
+.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.intro .skip{position:absolute;bottom:22px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .4s;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.intro:hover .skip{opacity:.55}
+.screen-mode .intro .skip{display:none}
+/* ===== Pyöreät kulmat + liquid glass ===== */
+:root{--r:24px;--r-md:18px;--r-sm:12px;
+  --glass-l:linear-gradient(155deg,rgba(255,255,255,.78),rgba(255,255,255,.46));
+  --glass-l-edge:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.45),inset 0 -12px 24px -14px rgba(162,36,255,.10),0 18px 44px -24px rgba(60,20,90,.35);
+  --glass-d:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 48%,rgba(255,255,255,.09));
+  --glass-d-edge:inset 0 1px 0 rgba(255,255,255,.32),inset 0 0 0 1px rgba(255,255,255,.10),inset 0 -18px 30px -20px rgba(255,255,255,.14),0 24px 60px -28px rgba(0,0,0,.75)}
+body{background:
+  radial-gradient(900px 600px at 8% 12%,rgba(162,36,255,.14),transparent 60%),
+  radial-gradient(800px 600px at 92% 30%,rgba(252,101,223,.14),transparent 60%),
+  radial-gradient(900px 700px at 50% 100%,rgba(255,85,0,.10),transparent 60%),var(--paper);background-attachment:fixed}
+.glass-l,.song,.quick,.autobox,.panel,.five .w{background:var(--glass-l);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.7);box-shadow:var(--glass-l-edge);border-radius:var(--r);overflow:hidden}
+.song:hover{box-shadow:var(--glass-l-edge),0 26px 50px -24px rgba(60,20,90,.45)}
+.quick,.autobox{border-radius:var(--r-md)}
+.five .w{border-radius:var(--r-md)}
+.five .w.r{background:linear-gradient(155deg,#ff4d6d,var(--red));border-color:rgba(255,255,255,.35)}
+.add-card{border-radius:var(--r);background:rgba(255,255,255,.25);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.add-card:hover{background:rgba(255,255,255,.6)}
+.song .words span{border-radius:8px}
+.song .warn,.song .check{border-radius:999px;padding:.35em .7em}
+.chip{border-radius:999px;background:rgba(255,255,255,.7);padding:.45em .85em}
+input,select,textarea{border-radius:var(--r-sm);background:rgba(255,255,255,.75);border-color:rgba(50,50,50,.12)}
+.five .w input{border-radius:0;background:transparent}
+.btn{border-radius:999px}
+.btn.line{box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.light{background:rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 8px 20px -12px rgba(0,0,0,.4)}
+.kbd{border-radius:6px}
+.seg{border-radius:999px;padding:3px;border:0;background:rgba(50,50,50,.08);box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+.seg button{border-radius:999px;transition:background .2s,color .2s}
+.seg button.on{box-shadow:0 4px 12px -6px rgba(0,0,0,.5)}
+.prev{border-radius:var(--r-md);overflow:hidden}
+/* tummat pinnat */
+.nav{margin:10px clamp(8px,2vw,20px) 0;top:10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(155deg,rgba(30,22,40,.72),rgba(12,9,16,.62));-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);box-shadow:var(--glass-d-edge)}
+.steps{gap:14px;background:none;border:0}
+.steps > div,.team,.hostcard{background:var(--glass-d);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.14);box-shadow:var(--glass-d-edge);border-radius:var(--r);overflow:hidden}
+.team.active{background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 34%,transparent),rgba(255,255,255,.05));box-shadow:var(--glass-d-edge),0 0 40px -10px color-mix(in srgb,var(--tc) 70%,transparent)}
+.team .pill{border-radius:999px}
+.team .adj button{border-radius:999px;background:rgba(255,255,255,.06)}
+.timer{border-radius:999px}.timer i{border-radius:999px}
+.player{border-radius:var(--r-md);overflow:hidden;border-color:rgba(255,255,255,.18);box-shadow:var(--glass-d-edge)}
+.dock{left:50%;right:auto;bottom:14px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);border-radius:30px;padding:10px 12px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(155deg,rgba(40,30,52,.72),rgba(12,9,16,.66));-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);box-shadow:var(--glass-d-edge)}
+.dock .sep{background:rgba(255,255,255,.14)}
+/* laatat: lasipinta ja pyöreät kulmat */
+.face{border-radius:var(--r)}
+.front{background:var(--glass-d);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 0 0 1px rgba(255,255,255,.06),inset 0 -40px 60px -40px rgba(162,36,255,.35),0 30px 60px -30px rgba(0,0,0,.8)}
+.back{background:linear-gradient(170deg,#fff,var(--paper) 70%);box-shadow:inset 0 1px 0 #fff,inset 0 -20px 40px -24px rgba(162,36,255,.18),0 30px 60px -30px rgba(0,0,0,.8)}
+.back.redbg{background:linear-gradient(170deg,#ff4d6d,var(--red) 70%)}
+/* ikkunat */
+dialog{border-radius:30px;background:rgba(242,242,242,.86);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 40px 120px rgba(0,0,0,.55);overflow:auto}
+.dlg-top{background:linear-gradient(155deg,rgba(30,22,40,.92),rgba(12,9,16,.88));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.splash .mark{border-radius:50%}
+
+/* ===== Nettiversio ===== */
+#btnAddTop, .quick, #biisit .sec-head .row, .links a[href="#biisit"], #diffSeg, #boxesSeg, label.f:has(+ #diffSeg), label.f:has(+ #boxesSeg), label.check:has(#autoRed) { display:none !important; }
+#songList { display:grid; gap:14px; grid-template-columns:1fr; }
+.webinfo { border-radius:var(--r,24px); padding:22px 24px; background:var(--glass-l, rgba(255,255,255,.7)); backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4); border:1px solid rgba(255,255,255,.6); color:var(--ink); }
+.webinfo .big { font-size:64px; font-weight:800; line-height:1; }
+.webinfo h3 { margin:0 0 10px; }
+.webinfo dl { display:grid; grid-template-columns:auto 1fr; gap:6px 16px; margin:0; }
+.webinfo dt { font-weight:700; } .webinfo dd { margin:0; opacity:.8; }
+.overlay.gate { display:none; position:fixed; inset:0; z-index:9999; align-items:center; justify-content:center; padding:20px; background:radial-gradient(circle at 30% 20%, #A224FF, transparent 60%), radial-gradient(circle at 75% 80%, #FF5500, transparent 55%), #120a1c; }
+.overlay.gate.show { display:flex; }
+.gate form { width:min(380px,100%); display:grid; gap:14px; text-align:center; padding:34px 28px; border-radius:30px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); backdrop-filter:blur(24px) saturate(1.5); -webkit-backdrop-filter:blur(24px) saturate(1.5); color:#fff; }
+.gate img { width:64px; height:64px; margin:0 auto; }
+.gate h1 { margin:0; font-size:28px; }
+.gate input { font:inherit; font-size:18px; padding:14px 18px; border-radius:999px; border:1px solid rgba(255,255,255,.35); background:rgba(0,0,0,.25); color:#fff; text-align:center; }
+.gate .err { min-height:1.2em; color:#ffb3c0; font-weight:600; }
+
+#playerWrap { display:none !important; }
+
+.lyrbox { display:none; width:min(860px,94vw); margin:14px auto 0; max-height:42vh; overflow-y:auto; padding:22px 28px; text-align:center; color:#fff;
+  background:var(--glass-d); -webkit-backdrop-filter:blur(24px) saturate(160%); backdrop-filter:blur(24px) saturate(160%); border:1px solid rgba(255,255,255,.14); box-shadow:var(--glass-d-edge); border-radius:var(--r);
+  text-shadow:0 2px 14px rgba(0,0,0,.6); animation:lyrIn .5s ease-out; scrollbar-width:thin; }
+.lyrctl { display:none; justify-content:center; align-items:center; gap:8px; margin:12px auto 0; }
+body.lyr-on .lyrctl { display:flex; }
+body.screen-mode .lyrctl { display:none !important; }
+#lyrSpd { font-size:.8rem; opacity:.75; min-width:8.5em; text-align:center; font-variant-numeric:tabular-nums; }
+.lyrbox.show { display:block; }
+@keyframes lyrIn { from { opacity:0 } to { opacity:1 } }
+.lyrbox p { margin:0; font-size:clamp(1.15rem,2.3vw,1.9rem); line-height:1.45; font-weight:600; }
+.lyrbox p:first-child { font-weight:800; }
+.lyrbox p.gap { height:.8em; }
+body.lyr-on .boxes, body.lyr-on #timer, body.lyr-on .timer-num { display:none !important; }
+body.lyr-on .answer { margin-top:14px; min-height:0; }
+body.lyr-on .player, body.lyr-on .hostcard { margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="overlay gate" id="gate"><form id="gateForm" autocomplete="off">
+  <img src="../assets/lataamo-brandmark.svg" alt="">
+  <h1>Lataamo BUM!</h1>
+  <p style="margin:0;opacity:.8">Syötä salasana aloittaaksesi</p>
+  <input type="password" id="gatePw" aria-label="Salasana" autocomplete="current-password">
+  <button class="btn grad" type="submit">Avaa peli</button>
+  <div class="err" id="gateErr" role="alert"></div>
+</form></div>
+
+<!-- =================== ETUSIVU / VALMISTELU =================== -->
+<div id="setup">
+  <nav class="nav">
+    <a class="brand" href="#top"><img class="brandmark" src="../assets/lataamo-brandmark.svg" alt="Lataamo"><b class="titleText">Lataamo BUM!</b></a>
+    <div class="links"><a href="#biisit">Biisit</a><a href="#asetukset">Joukkueet</a><a href="#" id="navPlay">Pelaa</a></div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="stagebg"></div>
+    <video class="bgvid" src="../assets/bg_logo.mp4" poster="../assets/bg_logo.jpg" autoplay muted loop playsinline></video>
+    <div class="hero-inner">
+      <div class="eyebrow" style="opacity:.75">Lataamo Creative · Biisivisa</div>
+      <h1 class="display"><span class="titleText">Lataamo BUM!</span></h1>
+      <p class="lead"><b>Viisi sanaa. Kaksi joukkuetta. Yksi biisi.</b> Avatkaa ruutuja yksi kerrallaan ja tunnistakaa kappale mahdollisimman vähillä sanoilla. Punaisesta ruudusta vuoro vaihtuu.</p>
+      <div class="cta">
+        <button class="btn grad" id="btnStart">▶ Aloita peli</button>
+        <button class="btn line" id="btnResume" style="display:none">Jatka keskeneräistä peliä</button>
+        <button class="btn line" id="btnAddTop">+ Lisää biisi</button>
+      </div>
+      <div class="steps">
+        <div><div class="n grad-text">01</div><p>Nimetkää joukkueet ja valitkaa, montako biisiä pelataan.</p></div>
+        <div><div class="n grad-text">02</div><p>Avaa pelissä Yleisönäyttö toiseen ikkunaan tai projektorille.</p></div>
+        <div><div class="n grad-text">03</div><p>Joukkueet valitsevat vuorotellen numeron, juontaja paljastaa sanan.</p></div>
+        <div><div class="n grad-text">04</div><p>Arvaa nimi tai laula kohta – mitä vähemmän sanoja, sitä enemmän pisteitä.</p></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="biisit">
+    <div class="wrap cols">
+      <div>
+        <div class="sec-head">
+          <div><div class="eyebrow grad-text">Valmiina</div><h2 class="display">Biisit</h2><div id="saveState" class="hint" style="margin-top:6px"></div></div>
+          <div class="row">
+            <button class="btn line sm" id="btnExport" style="color:var(--ink)">Vie JSON</button>
+            <label class="btn line sm" style="color:var(--ink)">Tuo JSON<input type="file" id="importFile" accept="application/json" hidden></label>
+          </div>
+        </div>
+        <div class="quick">
+          <div class="eyebrow" style="color:var(--ink)">Lisää biisejä – yksi tai monta kerralla</div>
+          <textarea id="quickUrl" rows="3" style="margin-top:8px" placeholder="Liitä YouTube-linkkejä tai soittolistoja, yksi per rivi. Nimi, esittäjä, sanat, rimpsu ja pätkä haetaan automaattisesti."></textarea>
+          <div class="row" style="margin-top:10px;justify-content:space-between"><span class="hint" id="batchInfo" style="margin:0">Yksi linkki avaa editorin, useampi lisätään suoraan kirjastoon.</span>
+            <div class="row"><button class="btn line sm" id="batchRetry" style="color:var(--ink)">Hae tarkistettavat uudelleen</button><button class="btn line sm" id="batchStop" style="color:var(--ink);display:none">Pysäytä</button><button class="btn grad" id="quickBtn">Lisää</button></div></div>
+          <div id="batchLog" class="batchlog" style="display:none"></div>
+        </div>
+        <div class="songs" id="songList"></div>
+      </div>
+
+      <aside id="asetukset">
+        <div class="sec-head"><div><div class="eyebrow grad-text">Peli</div><h2 class="display">Säännöt</h2></div></div>
+        <div class="panel">
+          <h3>Joukkueet</h3>
+          <div class="teamrow">
+            <div><label class="f">Joukkue 1</label><div class="sw" style="background:var(--t1)"></div><input id="t1"></div>
+            <div><label class="f">Joukkue 2</label><div class="sw" style="background:var(--t2)"></div><input id="t2"></div>
+          </div>
+          <label class="f">Pisteet – mitä vähemmän sanoja auki, sitä enemmän</label>
+          <div class="ptsgrid" id="ptsGrid"></div>
+          <p class="hint" style="margin-top:6px">Arvo, kun 0, 1, 2… ruutua on auki. 6 ruudun biisi alkaa ensimmäisestä arvosta, 5 ruudun biisi toisesta.</p>
+          <label class="f">Rimpsun vaikeus (automaattinen haku)</label>
+          <div class="seg" id="diffSeg"><button data-d="easy">Kertosäe</button><button data-d="mix">Sekoitus</button><button data-d="hard">Säkeistö</button></div>
+          <label class="f">Uuden biisin ruutumäärä</label>
+          <div class="seg" id="boxesSeg"><button data-n="5">5 ruutua</button><button data-n="6">6 ruutua</button><button data-n="auto">Automaattinen</button></div>
+          <label class="f">Arvausaika (s) – 0 = ei aikarajaa</label>
+          <input id="timer" type="number" min="0" max="120" step="5">
+          <label class="f">Biisejä yhdessä pelissä – 0 = kaikki</label>
+          <input id="count" type="number" min="0" max="999" step="5">
+          <label class="f">Pelin otsikko</label>
+          <input id="title">
+          <div style="margin-top:14px">
+            <label class="check"><input type="checkbox" id="shuffle"> Sekoita biisien järjestys</label>
+            <label class="check"><input type="checkbox" id="autoplay"> Soita pätkä, kun biisi ratkeaa</label>
+            <label class="check"><input type="checkbox" id="jingle"> Tunnari pelin alussa ja lopussa</label>
+            <label class="check"><input type="checkbox" id="timerSwitch"> Aikaraja vaihtaa vuoron</label>
+            <label class="check"><input type="checkbox" id="sfx"> Ääniefektit</label>
+            <label class="check"><input type="checkbox" id="autoRed"> Arvo uusille biiseille 1–2 punaista ruutua</label>
+          </div>
+          <div class="row" style="margin-top:20px"><button class="btn grad" id="btnStart2">▶ Aloita peli</button></div>
+          <p class="hint">Vinkki: avaa pelissä <b>Yleisönäyttö</b> projektorille. Juontajan ikkunassa näet silloin vastaukset himmeinä ruuduissa, yleisö ei.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <footer>
+    <img class="brandmark" src="../assets/lataamo-brandmark.svg" alt="" style="width:34px;height:34px">
+    <span class="grow"><b>LATAAMO CREATIVE</b> · Olemme tekojen toimisto</span>
+    <span style="opacity:.6">Nettiversio</span>
+  </footer>
+</div>
+
+<!-- =================== PELI =================== -->
+<section id="game">
+  <div class="stagebg"></div>
+  <video class="bgvid" src="../assets/bg_logo.mp4" poster="../assets/bg_logo.jpg" autoplay muted loop playsinline></video>
+  <div class="g-top">
+    <div class="brand"><img class="brandmark" src="../assets/lataamo-brandmark.svg" alt="" style="width:40px;height:40px"><b class="titleText">Lataamo BUM!</b></div>
+    <span class="counter" id="songCounter"></span>
+    <div class="tools">
+      <button class="btn line sm" id="btnScreen">Yleisönäyttö</button>
+      <button class="btn line sm" id="btnFull">Koko näyttö</button>
+      <button class="btn line sm" id="btnEnd" title="Lopeta peli tähän ja näytä tulokset (T)">Tulokset 🏆</button>
+      <button class="btn line sm" id="btnBack">Lopeta</button>
+    </div>
+  </div>
+  <div class="g-main">
+    <div class="board">
+      <div class="team t0" id="team0"><div class="lab"><span class="name" id="n0"></span><span class="pill">VUORO</span></div><div class="score" id="s0">0</div>
+        <div class="adj"><button data-adj="0,-5">−5</button><button data-adj="0,5">+5</button><button data-turn="0">Anna vuoro</button></div></div>
+      <div class="worth"><span class="eyebrow">Arvo nyt</span><span class="v grad-text" id="val">50</span><span class="eyebrow">pistettä</span></div>
+      <div class="team t1" id="team1"><div class="lab"><span class="pill">VUORO</span><span class="name" id="n1"></span></div><div class="score" id="s1">0</div>
+        <div class="adj"><button data-turn="1">Anna vuoro</button><button data-adj="1,-5">−5</button><button data-adj="1,5">+5</button></div></div>
+    </div>
+    <div class="boxes" id="boxes"></div>
+    <div style="position:relative"><div class="timer" id="timer"><i id="timerBar"></i></div><div class="timer-num" id="timerNum"></div></div>
+    <div class="hostcard" id="hostCard"><div><span class="eyebrow">Vetäjälle</span><div class="hc-song" id="hcSong"></div><div class="hc-hint" id="hcHint"></div></div><span class="hc-key">H piilottaa</span></div>
+    <div class="answer" id="answer"></div>
+    <div class="lyrctl" id="lyrCtl"><button class="btn line sm" id="lyrAuto" type="button">▶ Rullaa sanoja <span class="kbd">A</span></button><button class="btn line sm" id="lyrSlow" type="button" title="Hitaammin">−</button><span id="lyrSpd"></span><button class="btn line sm" id="lyrFast" type="button" title="Nopeammin">+</button></div>
+    <div class="lyrbox" id="lyrBox" aria-live="polite"></div>
+    <div class="player" id="playerWrap"><div id="yt"></div><audio id="aud"></audio></div>
+  </div>
+  <div class="dock">
+    <button class="btn ok" id="btnCorrect">✔ Oikein +<span id="valBtn">50</span><span class="kbd">O</span></button>
+    <button class="btn red" id="btnWrong">✖ Väärin<span class="kbd">V</span></button>
+    <span class="sep"></span>
+    <button class="btn line" id="btnPlay">♪ Soita<span class="kbd">S</span></button>
+    <button class="btn line" id="btnMel" title="Lyhyt pätkä ilman laulua">♫ Melodia<span class="kbd">M</span></button>
+    <button class="btn line" id="btnStop">■</button>
+    <button class="btn line" id="btnUndo" title="Kumoa (Ctrl+Z)">↶ Kumoa</button>
+    <span class="sep"></span>
+    <button class="btn line" id="btnSolve">Ratkaisu<span class="kbd">R</span></button>
+    <button class="btn grad" id="btnNext">Seuraava →<span class="kbd">N</span></button>
+  </div>
+</section>
+
+<div class="overlay splash" id="splash">
+  <img class="mark" src="../assets/lataamo-brandmark.svg" alt="">
+  <h1 class="display"><span class="titleText">Lataamo BUM!</span></h1>
+  <div class="eyebrow" id="splashSub">Viisi sanaa · Kaksi joukkuetta</div>
+  <div class="skip">Klikkaa tai paina mitä tahansa näppäintä</div>
+</div>
+<div class="overlay intro" id="intro"><video id="introVid" src="../assets/tunnari.mp4" playsinline preload="auto"></video><div class="skip">Esc ohittaa</div></div>
+<div class="overlay final" id="final">
+  <div class="eyebrow grad-text">Peli päättyi</div>
+  <h2 class="display" id="finalTitle"></h2>
+  <div class="scores" id="finalScores"></div>
+  <div class="row" style="justify-content:center" id="finalBtns"><button class="btn grad" id="btnAgain">Uusi peli</button><button class="btn line" id="btnHome">Etusivulle</button></div>
+</div>
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+<audio id="jingle" src="../assets/tunnari.mp3" preload="auto"></audio>
+
+<!-- =================== EDITORI =================== -->
+<dialog id="dlg">
+  <div class="dlg-top"><h2 id="dlgTitle">Lisää biisi</h2><button class="btn line sm" id="dlgClose">Sulje ✕</button></div>
+  <div class="dlg-body">
+    <div class="grid2">
+      <div><label class="f">Kappaleen nimi (oikea vastaus)</label><input id="edTitle" placeholder="esim. Bumtsibum"></div>
+      <div><label class="f">Esittäjä</label><input id="edArtist" placeholder="esim. Jani Mäkelä"></div>
+    </div>
+    <div><label class="f">Vihje vetäjälle: nippelitieto biisistä, esittäjästä tai albumista (ei kappaleen nimeä eikä sanoja)</label><div class="row" style="flex-wrap:nowrap"><input id="edHint" placeholder="esim. Tämä esittäjä on myös Shrekin suomiääni"><button class="btn line sm" id="edGenHint" title="Hae uusi nippelitietovihje" style="color:var(--ink);white-space:nowrap">✨ Uusi vihje</button></div><p class="hint" id="edHintWarn" style="color:var(--red);display:none"></p>
+    </div>
+    <label class="f">Lähde</label>
+    <div class="seg"><button id="srcYt" class="on">YouTube-linkki</button><button id="srcFile">Äänitiedosto</button></div>
+    <div id="ytBox"><label class="f">YouTube-osoite</label><div class="row" style="flex-wrap:nowrap"><input id="edUrl" placeholder="https://www.youtube.com/watch?v=…"><button class="btn sm" id="edLoad">Lataa</button></div></div>
+    <div id="fileBox" style="display:none"><label class="f">Äänitiedosto (mp3, wav, m4a…)</label><input type="file" id="edFile" accept="audio/*,video/mp4"><p class="hint" id="edFileName"></p></div>
+
+    <div class="grid2" style="align-items:start">
+      <div class="prev" id="edPrev"><div id="edYt"></div><audio id="edAud" controls style="display:none"></audio></div>
+      <div>
+        <div class="grid2" style="gap:10px">
+          <div><label class="f">Pätkän alku (s)</label><div class="row" style="flex-wrap:nowrap"><input id="edStart" type="number" step="0.5" min="0" value="0"><button class="btn line sm" id="edSetStart" title="Ota soittimen nykyinen aika" style="color:var(--ink)">⏱</button></div></div>
+          <div><label class="f">Pätkän loppu (s)</label><div class="row" style="flex-wrap:nowrap"><input id="edEnd" type="number" step="0.5" min="0" value="20"><button class="btn line sm" id="edSetEnd" title="Ota soittimen nykyinen aika" style="color:var(--ink)">⏱</button></div></div>
+          <div><label class="f">Melodiavihje, alku (s) – 4 s ilman laulua</label><div class="row" style="flex-wrap:nowrap"><input id="edMel" type="number" step="0.5" min="0" placeholder="ei asetettu"><button class="btn line sm" id="edSetMel" title="Ota soittimen nykyinen aika" style="color:var(--ink)">⏱</button><button class="btn line sm" id="edTestMel" title="Testaa melodiavihje" style="color:var(--ink)">▶</button></div></div>
+        </div>
+        <div class="row" style="margin-top:12px"><button class="btn sm" id="edTest">▶ Testaa pätkä</button><button class="btn line sm" id="edTestStop" style="color:var(--ink)">■ Pysäytä</button></div>
+        <p class="hint">Kuuntele soittimessa ja paina ⏱, kun kohta alkaa ja loppuu. Pätkä soitetaan, kun biisi ratkeaa.</p>
+      </div>
+    </div>
+
+    <div class="autobox">
+      <div class="row" style="justify-content:space-between;align-items:flex-start">
+        <div style="flex:1;min-width:240px"><div class="eyebrow grad-text">Automaattinen</div><div id="autoStatus" class="hint" style="margin:.35em 0 0">Liitä linkki, niin sanat ja toistuva rimpsu haetaan automaattisesti.</div></div>
+        <div class="row"><div class="seg" id="edDiff"><button data-d="easy">Kertosäe</button><button data-d="hard">Säkeistö</button></div><button class="btn grad sm" id="autoRun">✨ Hae sanat ja rimpsu</button><button class="btn line sm" id="autoNext" style="color:var(--ink)" disabled>Seuraava ehdotus</button><button class="btn line sm" id="autoRedBtn" style="color:var(--ink)">Arvo punaiset</button></div>
+      </div>
+    </div>
+    <label class="f">Ruutuja</label>
+    <div class="seg" id="edCount"><button data-n="5">5 ruutua</button><button data-n="6">6 ruutua</button></div>
+    <label class="f">Sanoitus – klikkaa rimpsun ensimmäistä sanaa, jos haluat valita itse</label>
+    <textarea id="edLyrics" rows="3" placeholder="Kirjoita tai liitä kappaleen tuttu kohta…"></textarea>
+    <div class="chips" id="edChips"></div>
+    <label class="f" id="fiveLab">Ruudut</label>
+    <div class="five" id="edFive"></div>
+    <p class="hint">Voit muokata sanoja suoraan. ”Punainen” = kun ruutu avataan, vuoro siirtyy toiselle joukkueelle.</p>
+    <div class="row" style="justify-content:flex-end;margin-top:22px">
+      <button class="btn line" id="dlgCancel" style="color:var(--ink)">Peruuta</button>
+      <button class="btn grad" id="dlgSave">Tallenna biisi</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* ============================================================
+   Tallennus
+   ============================================================ */
+const LS_KEY = 'lataamo-bum-web-joulu', LS_GAME = 'lataamo-bum-game-web-joulu-20261204';
+const store = {
+  load(k){ try{ return JSON.parse(localStorage.getItem(k)) || null; }catch(e){ return null; } },
+  save(k,d){ try{ localStorage.setItem(k, JSON.stringify(d)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+let DB = null;
+function idb(){ if (DB) return Promise.resolve(DB); return new Promise((res,rej)=>{ let r; try{ r = indexedDB.open('lataamo-sanaruudut',1); }catch(e){ return rej(e); } r.onupgradeneeded=()=>r.result.createObjectStore('audio'); r.onsuccess=()=>{DB=r.result;res(DB);}; r.onerror=()=>rej(r.error); }); }
+// Äänitiedostot: selaimen IndexedDB + pelipalvelimen audio-kansio (levyllä, ei katoa)
+let SERVER = false;
+async function idbPut(k,b){ try{ const db=await idb(); await new Promise((res,rej)=>{ const tx=db.transaction('audio','readwrite'); tx.objectStore('audio').put(b,k); tx.oncomplete=res; tx.onerror=()=>rej(tx.error); }); }catch(e){} }
+async function idbGet(k){ try{ const db=await idb(); return await new Promise(res=>{ const q=db.transaction('audio').objectStore('audio').get(k); q.onsuccess=()=>res(q.result||null); q.onerror=()=>res(null); }); }catch(e){ return null; } }
+async function putAudio(k,b){
+  await idbPut(k,b);
+  if (SERVER){ const r = await fetch('/api/audio/' + encodeURIComponent(k), { method:'POST', headers:{ 'Content-Type': b.type || 'audio/mpeg' }, body:b }); if (!r.ok) throw new Error('palvelin ' + r.status); }
+}
+async function getAudio(k){
+  let b = await idbGet(k);
+  if (!b && SERVER){ try{ const r = await fetch('/api/audio/' + encodeURIComponent(k)); if (r.ok){ b = await r.blob(); idbPut(k,b); } }catch(e){} }
+  return b;
+}
+async function delAudio(k){ try{ const db=await idb(); db.transaction('audio','readwrite').objectStore('audio').delete(k); }catch(e){} if (SERVER) fetch('/api/audio/' + encodeURIComponent(k), { method:'DELETE' }).catch(()=>{}); }
+
+const saved = store.load(LS_KEY) || {};
+const DEFAULTS = { t1:'Joukkue Violetti', t2:'Joukkue Oranssi', pts:'60, 50, 40, 30, 20, 10, 5', title:'Lataamo BUM!', timer:0, boxes:'auto', autoRed:true, diff:'mix', shuffle:true, autoplay:true, jingle:true, timerSwitch:true, sfx:true };
+const S = { songs: [], settings: Object.assign({}, DEFAULTS, saved.settings || {}) };
+if (S.settings.title === 'Sanaruudut') S.settings.title = DEFAULTS.title;
+{ const a = String(S.settings.pts).split(/[,;\s]+/).filter(Boolean).map(Number); if (a.length === 6) S.settings.pts = [a[0] + 10].concat(a).join(', '); }
+if (false){
+  S.songs.push({ id:'demo1', title:'Esimerkkibiisi', artist:'Muokkaa tai poista', type:'yt', yt:'nG-Rk3xDSEQ', start:0, end:20,
+    lyrics:'kirjoita tähän biisin tuttu kohta ja valitse siitä viisi peräkkäistä sanaa',
+    words:['viisi','peräkkäistä','sanaa','tähän','näin'], red:[false,false,true,false,false] });
+}
+let saveT = null;
+function persist(){
+  store.save(LS_KEY, { settings:S.settings });
+  if (SERVER){ clearTimeout(saveT); saveT = setTimeout(() => fetch('/api/library', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ songs:S.songs, settings:S.settings, saved: new Date().toISOString() }) })
+    .then(r => { if (!r.ok) throw 0; setSaveState('Tallennettu levylle'); }).catch(() => setSaveState('Levytallennus epäonnistui – biisit ovat vain selaimessa', true)), 300); }
+}
+function setSaveState(t, bad){ const el = document.getElementById('saveState'); if (el){ el.textContent = t; el.style.color = bad ? '#E3173E' : ''; } }
+// Haetaan kirjasto levyltä (pelipalvelin). Selaimeen jääneet biisit yhdistetään, mitään ei hävitetä.
+async function serverInit(){
+  try{
+    const r = await fetch('/api/library', { cache:'no-store' }); if (!r.ok) throw 0;
+    const d = await r.json(); SERVER = true;
+    if (Array.isArray(d.songs)){
+      const ids = new Set(d.songs.map(x => x.id));
+      const extra = S.songs.filter(x => !ids.has(x.id) && !(x.id === 'demo1' && d.songs.length));
+      S.songs = d.songs.concat(extra);
+      if (d.settings) Object.assign(S.settings, d.settings);
+    }
+    // siirrä selaimeen tallennetut äänitiedostot myös levylle
+    for (const sng of S.songs) if (sng.type === 'file'){ const b = await idbGet(sng.id); if (b) fetch('/api/audio/' + encodeURIComponent(sng.id), { method:'POST', headers:{'Content-Type': b.type || 'audio/mpeg'}, body:b }).catch(()=>{}); }
+    persist(); refreshSettingsUI(); renderList();
+    setSaveState('Biisit tallentuvat levylle (Peli/library.json)');
+  }catch(e){ SERVER = false; setSaveState('Avaa peli Kaynnista_peli.bat-tiedostolla, niin biisit tallentuvat levylle. Nyt ne ovat vain tässä selaimessa.', true); }
+}
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ytId(u){ if(!u) return null; u=u.trim(); if(/^[\w-]{11}$/.test(u)) return u; const m=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/); return m?m[1]:null; }
+function ytStart(u){ const m=(u||'').match(/[?&]t=(\d+)/); return m?+m[1]:null; }
+const nWords = s => { const n = s && (s.words || []).length; return n >= 4 && n <= 9 ? n : 5; };
+const complete = s => { const w = s.words || []; return w.length >= 4 && w.length <= 9 && w.every(x => x && x.trim()); };
+
+/* ============================================================
+   Äänet
+   ============================================================ */
+let AC = null;
+function ac(){ if(!AC) AC = new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); return AC; }
+function tone(f,t0,d,type='square',v=.12){ if(!S.settings.sfx) return; const a=ac(),o=a.createOscillator(),g=a.createGain(); o.type=type; o.frequency.setValueAtTime(f,a.currentTime+t0); g.gain.setValueAtTime(0,a.currentTime+t0); g.gain.linearRampToValueAtTime(v,a.currentTime+t0+.01); g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t0+d); o.connect(g).connect(a.destination); o.start(a.currentTime+t0); o.stop(a.currentTime+t0+d+.02); }
+const sfx = {
+  reveal(){ tone(880,0,.12,'triangle',.18); tone(1320,.07,.25,'triangle',.14); },
+  red(){ tone(160,0,.45,'sawtooth',.16); tone(120,.18,.5,'sawtooth',.16); },
+  correct(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.3,'square',.1)); tone(1047,.36,.6,'triangle',.14); },
+  wrong(){ tone(330,0,.18,'square',.12); tone(247,.16,.35,'square',.12); },
+  turn(){ tone(660,0,.1,'triangle',.12); tone(990,.1,.12,'triangle',.12); },
+  tick(){ tone(1600,0,.04,'square',.05); },
+  buzz(){ tone(110,0,.7,'sawtooth',.2); }
+};
+const jingle = $('#jingle');
+function playJingle(){ if (!S.settings.jingle) return; try{ jingle.currentTime = 0; jingle.volume = .9; jingle.play().catch(()=>{}); }catch(e){} }
+function stopJingle(){ try{ const a = jingle; let v = a.volume; const t = setInterval(()=>{ v -= .1; if (v <= 0){ a.pause(); a.volume = .9; clearInterval(t); } else a.volume = v; }, 60); }catch(e){} }
+
+/* ============================================================
+   Soittimet
+   ============================================================ */
+let ytReady=false, ytQueue=[];
+window.onYouTubeIframeAPIReady = () => { ytReady = true; ytQueue.splice(0).forEach(f=>f()); };
+(function(){ const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s); })();
+function whenYt(f){ ytReady ? f() : ytQueue.push(f); }
+function makeYt(el){
+  let p=null, ready=false, pending=null, stopT=null;
+  whenYt(()=>{ p = new YT.Player(el,{ width:'100%', height:'100%', playerVars:{ playsinline:1, rel:0, modestbranding:1 },
+    events:{ onReady:()=>{ ready=true; if(pending){ const x=pending; pending=null; x(); } }, onError:e=>toast('YouTube-virhe '+e.data,'#E3173E') } }); });
+  return {
+    load(id,st,en,play){ const go=()=>{ clearInterval(stopT); const o={videoId:id,startSeconds:+st||0}; if(en>st) o.endSeconds=+en; play?p.loadVideoById(o):p.cueVideoById(o);
+      if(play && en>st) stopT=setInterval(()=>{ try{ if(p.getCurrentTime()>=en){ p.pauseVideo(); clearInterval(stopT);} }catch(e){} },200); }; ready?go():(pending=go); },
+    stop(){ clearInterval(stopT); try{ p && p.pauseVideo(); }catch(e){} },
+    time(){ try{ return p?p.getCurrentTime():0; }catch(e){ return 0; } }
+  };
+}
+function makeAudio(aud){
+  let stopAt=null, url=null;
+  aud.addEventListener('timeupdate',()=>{ if(stopAt!=null && aud.currentTime>=stopAt) aud.pause(); });
+  return {
+    async load(key,st,en,play,blob){ if(url) URL.revokeObjectURL(url); blob = blob || await getAudio(key); if(!blob){ toast('Äänitiedosto puuttuu','#E3173E'); return; }
+      url=URL.createObjectURL(blob); aud.src=url; await new Promise(r=>{ aud.onloadedmetadata=r; setTimeout(r,1500); });
+      aud.currentTime=+st||0; stopAt=en>st?+en:null; if(play) aud.play().catch(()=>{}); },
+    stop(){ aud.pause(); }, time(){ return aud.currentTime||0; }
+  };
+}
+
+/* ============================================================
+   AUTOMATIIKKA: YouTube-tiedot + LRCLIB-sanat + toistuvan rimpsun tunnistus
+   ============================================================ */
+const FILLER = new Set(['huh','hah','hei','hey','oh','ooh','oo','uu','uuh','yeah','yea','jee','jeah','la','na','lala','nanana','mm','mmm','ah','aah','woo','uh','ha','hoo','wo','whoa','ay','eh','yo','o','a']);
+function cleanTitle(t){
+  return (t || '').replace(/\s+(feat\.?|ft\.?|featuring)\s.*$/i, '').replace(/\s*[\(\[][^\)\]]*[\)\]]/g, ' ')
+    .replace(/\b(lyrics?|sanat|reupload|official|video|audio|hd|hq|4k|remaster(ed)?|live|musiikkivideo|lyric video)\b/ig, ' ')
+    .replace(/\b(19|20)\d\d\b/g, ' ').replace(/[|•·]+.*$/, ' ').replace(/\s{2,}/g, ' ').trim().replace(/[-–\s]+$/, '');
+}
+function parseYtMeta(j){
+  let title = (j.title || '').trim(), author = (j.author_name || '').trim(), artist = '';
+  const topic = / - Topic$/i.test(author);
+  if (topic){ artist = author.replace(/ - Topic$/i,''); title = title.split(/\s+[-–]\s+/)[0]; }
+  else { const m = title.match(/^(.+?)\s+[-–]\s+(.+)$/); if (m){ artist = m[1]; title = m[2]; } else artist = author.replace(/VEVO$/i,'').trim(); }
+  title = cleanTitle(title);
+  artist = artist.replace(/\s*(feat\.?|ft\.?)\s.*$/i,'').trim();
+  artist = artist.replace(/\s*-\s*Topic$/i,'').trim();
+  return { title, artist };
+}
+async function fetchYtMeta(id){
+  try{ const r = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id)); if (!r.ok) return null; return parseYtMeta(await r.json()); }catch(e){ return null; }
+}
+// fetch aikakatkaisulla ja yhdellä uusinnalla
+async function getJSON(url, ms = 9000){
+  for (let attempt = 0; attempt < 2; attempt++){
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms);
+    try{ const r = await fetch(url, { signal: ctl.signal }); clearTimeout(t); if (r.status === 404) return null; if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
+    catch(e){ clearTimeout(t); if (attempt) throw e; await new Promise(r => setTimeout(r, 600)); }
+  }
+}
+const normTitle = t => t.replace(/\s*[\(\[].*?[\)\]]/g,'').replace(/[?!¿¡.,:;"“”«»]/g,'').replace(/\s+/g,' ').trim();
+function artistVariants(a){
+  if (!a) return [''];
+  const v = new Set([a, a.replace(/\s+and\s+/i,' & '), a.replace(/\s*&\s*/,' and '), a.replace(/^the\s+/i,''), a.split(/\s*(?:,|&|\band\b|\bfeat\.?|\bft\.?|\bx\b)\s*/i)[0]]);
+  return [...v].filter(Boolean);
+}
+// sanojen haku: 1) LRCLIB (ajoitetut sanat), 2) lyrics.ovh. Palauttaa { plainLyrics, syncedLyrics, source } tai { error }
+async function fetchLyrics(title, artist, onStep){
+  const tried = [], errors = [];
+  const titles = [...new Set([title, normTitle(title)])].filter(Boolean), artists = artistVariants(artist);
+  let plainFb = null;
+  const okPick = list => (list || []).find(x => x.syncedLyrics) || (list || []).find(x => x.plainLyrics);
+  // LRCLIB
+  onStep && onStep('LRCLIB');
+  for (const ti of titles){
+    for (const ar of artists){
+      try{
+        if (ar){ const g = await getJSON('https://lrclib.net/api/get?track_name=' + encodeURIComponent(ti) + '&artist_name=' + encodeURIComponent(ar));
+          if (g && g.syncedLyrics) return Object.assign(g, { source:'LRCLIB' }); if (g && g.plainLyrics && !plainFb) plainFb = g; }
+        const list = await getJSON('https://lrclib.net/api/search?track_name=' + encodeURIComponent(ti) + (ar ? '&artist_name=' + encodeURIComponent(ar) : ''));
+        const pk = okPick(list); if (pk && pk.syncedLyrics) return Object.assign(pk, { source:'LRCLIB' }); if (pk && !plainFb) plainFb = pk;
+      }catch(e){ errors.push('LRCLIB: ' + e.message); break; }
+    }
+  }
+  try{ const list = await getJSON('https://lrclib.net/api/search?q=' + encodeURIComponent((artist ? artist + ' ' : '') + normTitle(title))); const pk = okPick(list); if (pk && pk.syncedLyrics) return Object.assign(pk, { source:'LRCLIB' }); if (pk && !plainFb) plainFb = pk; }
+  catch(e){ errors.push('LRCLIB: ' + e.message); }
+  if (plainFb) return Object.assign(plainFb, { source:'LRCLIB' });
+  tried.push('LRCLIB');
+  // lyrics.ovh
+  onStep && onStep('lyrics.ovh');
+  for (const ar of artists.slice(0, 3)){
+    for (const ti of titles){
+      try{ const j = await getJSON('https://api.lyrics.ovh/v1/' + encodeURIComponent(ar) + '/' + encodeURIComponent(ti), 12000);
+        if (j && j.lyrics && j.lyrics.trim()) return { plainLyrics: j.lyrics.replace(/^Paroles de la chanson.*\n/i,'').replace(/\r/g,'').replace(/\n{3,}/g,'\n\n'), syncedLyrics:null, source:'lyrics.ovh' }; }
+      catch(e){ errors.push('lyrics.ovh: ' + e.message); break; }
+    }
+  }
+  tried.push('lyrics.ovh');
+  return { error: true, tried, errors: [...new Set(errors)] };
+}
+function parseSynced(lrc){
+  const out = [];
+  (lrc || '').split(/\r?\n/).forEach(l => { const m = l.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/); if (m && m[3].trim()) out.push({ t: +m[1]*60 + +m[2], text: m[3].trim() }); });
+  return out;
+}
+// toistuvimmat n sanan rimpsut (saa ylittää yhden rivinvaihdon)
+function findPhrases(lines, n){
+  const toks = [];
+  lines.forEach((ln, li) => ln.text.split(/\s+/).filter(Boolean).forEach((w, wi) => {
+    const c = w.toLowerCase().replace(/[^\p{L}\p{N}']/gu,'');
+    if (c) toks.push({ raw: w.replace(/^[("“”'«»]+|[)"“”'«».,!?;:…]+$/g,''), c, li, t: ln.t, ls: wi === 0 });
+  }));
+  toks.forEach((tk, j) => { tk.le = !toks[j+1] || toks[j+1].li !== tk.li; });
+  const map = new Map();
+  for (let i = 0; i + n <= toks.length; i++){
+    const g = toks.slice(i, i + n), span = g[n-1].li - g[0].li; if (span > 1) continue;
+    const key = g.map(x => x.c).join(' ');
+    if (!map.has(key)) map.set(key, { key, words: g.map(x => x.raw), count: 0, first: g[0].t, span, idx: i, lastEnd: -1, ls: g[0].ls, le: g[n-1].le, n });
+    const e = map.get(key); if (i >= e.lastEnd){ e.count++; e.lastEnd = i + n; }
+  }
+  const list = [...map.values()].map(e => {
+    const cs = e.key.split(' '), fillers = cs.filter(c => FILLER.has(c)).length, distinct = new Set(cs).size;
+    e.score = e.count * 10 + distinct * 3 - fillers * 12 - e.span * 2 + (e.ls ? 5 : 0) + (e.ls && e.le && !e.span ? 6 : 0);
+    return e;
+  }).filter(e => e.count >= 2 && e.score > 0).sort((a, b) => b.score - a.score || a.first - b.first);
+  // karsi lähes samat (sama kohta yhden sanan siirrolla)
+  const out = [];
+  list.forEach(e => { if (!out.some(p => Math.abs(p.idx - e.idx) < n)) out.push(e); });
+  return out;
+}
+function findHard(lines, n){
+  const rep = new Set(findPhrases(lines, n).map(e => e.key));
+  const seenLine = new Set(), out = [];
+  lines.forEach((ln, li) => {
+    const raw = ln.text.split(/\s+/).filter(Boolean);
+    const toks = raw.map(w => ({ raw: w.replace(/^[("“”'«»]+|[)"“”'«».,!?;:…]+$/g,''), c: w.toLowerCase().replace(/[^\p{L}\p{N}']/gu,'') })).filter(x => x.c);
+    for (let i = 0; i + n <= toks.length; i++){
+      const g = toks.slice(i, i + n), cs = g.map(x => x.c), key = cs.join(' ');
+      if (rep.has(key)) continue;
+      const fillers = cs.filter(c => FILLER.has(c)).length; if (fillers) continue;
+      const distinct = new Set(cs).size, avg = cs.join('').length / n;
+      const score = distinct * 3 + Math.min(avg, 8) + (i === 0 ? 4 : 0) - (li < 2 ? 2 : 0);
+      out.push({ key, words: g.map(x => x.raw), count: 1, first: ln.t, idx: li * 100 + i, li, score, hard: true });
+    }
+  });
+  out.sort((a, b) => b.score - a.score);
+  const res = []; out.forEach(e => { if (!seenLine.has(e.li)){ seenLine.add(e.li); res.push(e); } });
+  // sekoita parhaat, ettei aina tule samaa riviä
+  const top = res.slice(0, 12).sort(() => Math.random() - .5);
+  return top.concat(res.slice(12));
+}
+// ohita rimpsut, joissa on kappaleen nimen sana (liian helppo)
+function avoidTitle(cands, title){
+  const ts = new Set((title || '').split(/\s+/).map(w => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').slice(0, 5)).filter(x => x.length >= 4));
+  const ok = c => !c.words.some(w => ts.has(w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').slice(0, 5)));
+  return cands.filter(ok).concat(cands.filter(c => !ok(c)));
+}
+// 'auto': vertaa 5 ja 6 sanan parhaita; 6 voittaa, jos se on kokonainen rivi tai pisteiltään parempi
+function bestPhrase(lines, title, diff, boxes){
+  const pick = N => { const e = avoidTitle(findPhrases(lines, N), title), h = avoidTitle(findHard(lines, N), title); return diff === 'hard' ? (h[0] || e[0]) : (e[0] || h[0]); };
+  if (boxes === 5 || boxes === 6) return pick(boxes);
+  const a = pick(5), b = pick(6);
+  if (!b) return a; if (!a) return b;
+  const full = c => !!(c.ls && c.le && !c.span);
+  if (full(b) && !full(a)) return b;
+  if (full(a) && !full(b)) return a;
+  return (b.score > a.score + 2) ? b : a;
+}
+function randomRed(n){
+  const red = Array(n).fill(false), k = Math.random() < .5 ? 1 : 2, pool = [...Array(n).keys()].slice(1);
+  for (let i = 0; i < k && pool.length; i++) red[pool.splice(Math.random() * pool.length | 0, 1)[0]] = true;
+  return red;
+}
+
+/* ============================================================
+   Etusivu
+   ============================================================ */
+function applyTitle(){ const t = S.settings.title || DEFAULTS.title; document.querySelectorAll('.titleText').forEach(e => e.textContent = t); document.title = t; }
+function renderListEditori(){
+  const html = S.songs.map((s,i) => `<article class="song">
+      <div class="bar"></div>
+      ${complete(s) ? (s.needsCheck ? '<span class="check">TARKISTA</span>' : (s.artistCheck ? '<span class="check">TARKISTA ESITTÄJÄ</span>' : '')) : '<span class="warn">SANAT PUUTTUU</span>'}
+      <div class="body">
+        <div class="meta"><span class="eyebrow src ${s.type==='file'?'file':''}">${s.type==='file'?'Äänitiedosto':'YouTube'}</span><span class="eyebrow" style="color:#aaa">#${i+1}</span></div>
+        <h3>${esc(s.title) || 'Nimetön'}</h3>
+        <div class="artist">${esc(s.artist) || '&nbsp;'}</div>
+        <div class="words">${(s.words||[]).map((w,j)=>`<span class="${s.red&&s.red[j]?'r':''}"><i>${j+1}</i>${esc(w)||'–'}</span>`).join('')}</div>
+      </div>
+      <div class="actions">
+        <button data-edit="${i}">Muokkaa</button>
+        <button data-up="${i}" title="Siirrä ylös" ${i===0?'disabled':''}>↑</button>
+        <button data-dup="${i}">Kopioi</button>
+        <button data-del="${i}">Poista</button>
+      </div></article>`).join('');
+  $('#songList').innerHTML = html + `<button class="add-card" id="btnAdd"><span class="plus grad-text">+</span><span class="eyebrow">Lisää biisi</span></button>`;
+  $('#btnAdd').onclick = () => openEditor(null);
+  const g = store.load(LS_GAME); $('#btnResume').style.display = g && g.order && g.order.length && !g.finished ? '' : 'none';
+}
+$('#songList').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.edit != null) openEditor(+b.dataset.edit);
+  if (b.dataset.up != null){ const i = +b.dataset.up; [S.songs[i-1], S.songs[i]] = [S.songs[i], S.songs[i-1]]; persist(); renderList(); }
+  if (b.dataset.dup != null){ const i = +b.dataset.dup, c = JSON.parse(JSON.stringify(S.songs[i])); c.id = 's'+Date.now().toString(36); if (c.type==='file'){ getAudio(S.songs[i].id).then(bl => bl && putAudio(c.id, bl)); } c.title += ' (kopio)'; S.songs.splice(i+1,0,c); persist(); renderList(); }
+  if (b.dataset.del != null){ const i = +b.dataset.del; if (confirm('Poistetaanko "' + S.songs[i].title + '"?')){ if (S.songs[i].type==='file') delAudio(S.songs[i].id); S.songs.splice(i,1); persist(); renderList(); } }
+});
+function renderPts(){
+  const a = ptsTable();
+  $('#ptsGrid').innerHTML = a.map((v,i)=>`<div><input data-p="${i}" value="${v}" inputmode="numeric"><small>${i===0?'6:N ALKU':i===1?'5:N ALKU':''}&nbsp;</small></div>`).join('');
+}
+$('#ptsGrid').addEventListener('input', () => { S.settings.pts = [...document.querySelectorAll('#ptsGrid input')].map(i => +i.value || 0).join(', '); persist(); });
+['t1','t2','title','timer'].forEach(k => { const el = $('#'+k); el.value = S.settings[k]; el.addEventListener('input', e => { S.settings[k] = k==='timer' ? Math.max(0, +e.target.value||0) : e.target.value; persist(); applyTitle(); }); });
+function renderDiffSeg(){ document.querySelectorAll('#diffSeg button').forEach(b => b.classList.toggle('on', b.dataset.d === S.settings.diff)); }
+$('#diffSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.settings.diff = b.dataset.d; persist(); renderDiffSeg(); });
+function renderBoxesSeg(){ document.querySelectorAll('#boxesSeg button').forEach(b => b.classList.toggle('on', String(b.dataset.n) === String(S.settings.boxes))); }
+$('#boxesSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.settings.boxes = b.dataset.n === 'auto' ? 'auto' : +b.dataset.n; persist(); renderBoxesSeg(); });
+['shuffle','autoplay','jingle','timerSwitch','sfx','autoRed'].forEach(k => { const el = $('#'+k); el.checked = !!S.settings[k]; el.addEventListener('change', e => { S.settings[k] = e.target.checked; persist(); }); });
+
+$('#btnExport').onclick = () => {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ songs:S.songs, settings:S.settings }, null, 2)], {type:'application/json'}));
+  a.download = 'lataamo-bum-kirjasto.json'; a.click();
+  if (S.songs.some(s => s.type==='file')) toast('Äänitiedostot eivät siirry JSONissa', '#FF5500', 2200);
+};
+$('#importFile').onchange = async e => { const f = e.target.files[0]; if (!f) return;
+  try{ const d = JSON.parse(await f.text()); if (!Array.isArray(d.songs)) throw 0;
+    // uudet biisit lisätään; olemassa oleviin tuodaan vihje ja puuttuvat tiedot (omia muokkauksia ei ylikirjoiteta)
+    let added = 0, updated = 0;
+    d.songs.forEach(n => {
+      const o = S.songs.find(x => x.id === n.id || (n.yt && x.yt === n.yt && x.title === n.title));
+      if (!o){ S.songs.push(n); added++; return; }
+      let ch = false;
+      if (n.hint && !o.hint){ o.hint = n.hint; ch = true; }
+      if (complete(n) && !complete(o)){ ['words','red','lyrics','start','end'].forEach(k => o[k] = n[k]); o.needsCheck = false; ch = true; }
+      if (ch) updated++;
+    });
+    persist(); renderList(); toast(`Tuotu: ${added} uutta, ${updated} päivitetty`,'#1FCB74',2200); }
+  catch(err){ toast('Virheellinen tiedosto','#E3173E'); } e.target.value=''; };
+
+/* ============================================================
+   Editori
+   ============================================================ */
+let ED=null, edYt=null, edAudio=makeAudio($('#edAud')), edBlob=null;
+function openEditor(i, url){
+  const N0 = +S.settings.boxes === 6 ? 6 : 5;
+  const src = i==null ? { id:'s'+Date.now().toString(36), title:'', artist:'', type:'yt', yt:'', start:0, end:20, lyrics:'', words:Array(N0).fill(''), red:Array(N0).fill(false) } : JSON.parse(JSON.stringify(S.songs[i]));
+  CAND = []; candIdx = 0; edDiff = S.settings.diff === 'mix' ? (Math.random() < .5 ? 'easy' : 'hard') : S.settings.diff; renderEdDiff(); $('#autoNext').disabled = true; $('#autoStatus').textContent = 'Liitä linkki, niin sanat ja toistuva rimpsu haetaan automaattisesti.';
+  ED = { idx:i, s:src }; edBlob = null;
+  $('#dlgTitle').textContent = i==null ? 'Lisää biisi' : 'Muokkaa biisiä';
+  $('#edTitle').value = src.title; $('#edArtist').value = src.artist; $('#edHint').value = src.hint || ''; checkHint();
+  $('#edUrl').value = src.yt ? 'https://www.youtube.com/watch?v=' + src.yt : '';
+  $('#edStart').value = src.start; $('#edEnd').value = src.end; $('#edMel').value = src.mel ?? ''; $('#edLyrics').value = src.lyrics || '';
+  $('#edFileName').textContent = src.type==='file' ? 'Tallennettu: ' + (src.fileName || 'äänitiedosto') : '';
+  ED.lines = null; ED.synced = false; ED.source = null;
+  if (url) $('#edUrl').value = url;
+  setSrc(src.type); renderCount(); renderChips(); renderFive(); $('#dlg').showModal();
+  if (url) autoRun();
+  if (src.type==='yt' && src.yt) edLoadYt(true);
+  if (src.type==='file') edAudio.load(src.id, src.start, src.end, false);
+}
+function setSrc(t){ ED.s.type=t; $('#srcYt').classList.toggle('on',t==='yt'); $('#srcFile').classList.toggle('on',t==='file'); $('#ytBox').style.display=t==='yt'?'':'none'; $('#fileBox').style.display=t==='file'?'':'none'; $('#edYt').style.display=t==='yt'?'':'none'; $('#edAud').style.display=t==='file'?'':'none'; }
+$('#srcYt').onclick = () => setSrc('yt'); $('#srcFile').onclick = () => setSrc('file');
+async function edLoadYt(silent){
+  const url = $('#edUrl').value, id = ytId(url); if (!id){ if (!silent) toast('Tarkista YouTube-linkki','#E3173E'); return; }
+  ED.s.yt = id; const t = ytStart(url); if (t != null && !silent){ $('#edStart').value = t; $('#edEnd').value = t + 20; }
+  if (!edYt) edYt = makeYt('edYt'); edYt.load(id, +$('#edStart').value, +$('#edEnd').value, false);
+  if (!silent && !$('#edLyrics').value.trim()) autoRun();
+  else if (!$('#edTitle').value.trim()){ const m = await fetchYtMeta(id); if (m){ if (!$('#edTitle').value.trim()) $('#edTitle').value = m.title; if (!$('#edArtist').value.trim()) $('#edArtist').value = m.artist; } }
+}
+$('#edLoad').onclick = () => edLoadYt(false); $('#edUrl').addEventListener('change', () => edLoadYt(false));
+$('#edFile').onchange = e => { const f = e.target.files[0]; if (!f) return; edBlob = f; ED.s.fileName = f.name; $('#edFileName').textContent = f.name; edAudio.load(null,0,0,false,f); if (!$('#edTitle').value) $('#edTitle').value = f.name.replace(/\.[^.]+$/,''); };
+const curPlayer = () => ED.s.type==='yt' ? edYt : edAudio;
+$('#edSetMel').onclick = () => { const p=curPlayer(); if(p) $('#edMel').value = Math.max(0,p.time()).toFixed(1); };
+$('#edTestMel').onclick = () => { const v=$('#edMel').value; if (v==='') return toast('Aseta melodiavihjeen alku','#E3173E'); const st=+v, en=st+MEL_LEN; if (ED.s.type==='yt'){ if(!ED.s.yt) return; if(!edYt) edYt=makeYt('edYt'); edYt.load(ED.s.yt,st,en,true); } else edAudio.load(ED.s.id,st,en,true,edBlob); };
+$('#edSetStart').onclick = () => { const p=curPlayer(); if(p) $('#edStart').value = Math.max(0,p.time()).toFixed(1); };
+$('#edSetEnd').onclick = () => { const p=curPlayer(); if(p) $('#edEnd').value = p.time().toFixed(1); };
+$('#edTest').onclick = () => { const st=+$('#edStart').value, en=+$('#edEnd').value; if (ED.s.type==='yt'){ if(!ED.s.yt) return edLoadYt(false); if(!edYt) edYt=makeYt('edYt'); edYt.load(ED.s.yt,st,en,true); } else edAudio.load(ED.s.id,st,en,true,edBlob); };
+$('#edTestStop').onclick = () => { edYt && edYt.stop(); edAudio.stop(); };
+const tokens = () => $('#edLyrics').value.split(/\s+/).filter(Boolean);
+const clean = w => w.toLowerCase().replace(/[^\p{L}\p{N}']/gu,'');
+function renderChips(){
+  const t = tokens(); let st = -1;
+  const N = ED.s.words.length;
+  for (let i=0;i+N<=t.length;i++) if (ED.s.words.every((w,j) => w && clean(t[i+j])===clean(w))){ st=i; break; }
+  $('#edChips').innerHTML = t.map((w,i)=>{ const sel = st>=0 && i>=st && i<st+N; return `<span class="chip ${sel?'sel':''} ${sel&&ED.s.red[i-st]?'r':''}" data-i="${i}">${esc(w)}</span>`; }).join('');
+}
+$('#edLyrics').addEventListener('input', renderChips);
+$('#edChips').addEventListener('click', e => { const c = e.target.closest('.chip'); if(!c) return; const t = tokens(), N = ED.s.words.length; let i = +c.dataset.i; if (i+N>t.length) i = Math.max(0,t.length-N);
+  for (let j=0;j<N;j++) ED.s.words[j] = (t[i+j]||'').replace(/^[("“”'«»]+|[)"“”'«».,!?;:…]+$/g,''); renderChips(); renderFive(); });
+function renderFive(){
+  const N = ED.s.words.length; $('#edFive').style.gridTemplateColumns = `repeat(${N},1fr)`; $('#fiveLab').textContent = `Ruudut 1–${N}`;
+  $('#edFive').innerHTML = [...Array(N).keys()].map(j=>`<div class="w ${ED.s.red[j]?'r':''}"><div class="lab">${j+1}</div><input data-w="${j}" value="${esc(ED.s.words[j]||'')}" placeholder="sana"><button data-r="${j}">${ED.s.red[j]?'Normaali':'Punainen'}</button></div>`).join('');
+}
+// vihje ei saa sisältää nimen eikä sanojen (rimpsun/sanoituksen) sanoja: varoitus editorissa
+const stem = w => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').slice(0, 5);
+function hintClashes(hint, title, words, lyrics){
+  const hs = (hint || '').split(/\s+/).map(stem).filter(x => x.length >= 4);
+  const bad = new Set([].concat((title || '').split(/\s+/), words || [], (lyrics || '').split(/\s+/).filter(w => w.length >= 6)).map(stem).filter(x => x.length >= 4));
+  return [...new Set(hs.filter(x => bad.has(x)))];
+}
+function checkHint(){
+  const el = $('#edHintWarn'); if (!el) return;
+  const c = hintClashes($('#edHint').value, $('#edTitle').value, ED && ED.s.words, $('#edLyrics').value);
+  el.style.display = c.length ? '' : 'none'; el.textContent = c.length ? 'Vihjeessä on kappaleen nimen tai sanojen sanoja: ' + c.join(', ') + '…' : '';
+}
+$('#edHint').addEventListener('input', checkHint);
+function renderCount(){ document.querySelectorAll('#edCount button').forEach(b => b.classList.toggle('on', +b.dataset.n === ED.s.words.length)); }
+$('#edCount').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const N = +b.dataset.n; if (N === ED.s.words.length) return;
+  if (N > ED.s.words.length){ ED.s.words.push(''); ED.s.red.push(false); } else { ED.s.words = ED.s.words.slice(0,N); ED.s.red = ED.s.red.slice(0,N); }
+  renderCount(); if (ED.lines || $('#edLyrics').value.trim()) recomputeCands(true); renderChips(); renderFive(); });
+let CAND = [], candIdx = 0, edDiff = 'easy';
+function renderEdDiff(){ document.querySelectorAll('#edDiff button').forEach(b => b.classList.toggle('on', b.dataset.d === edDiff)); }
+$('#edDiff').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; edDiff = b.dataset.d; renderEdDiff(); if (ED.lines || $('#edLyrics').value.trim()) recomputeCands(true); });
+const fmtT = t => Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2,'0');
+function applyCand(){
+  const c = CAND[candIdx]; if (!c) return; const N = ED.s.words.length;
+  ED.s.words = c.words.slice(0, N);
+  if (S.settings.autoRed) ED.s.red = randomRed(N); else ED.s.red = Array(N).fill(false);
+  if (ED.synced){ $('#edStart').value = Math.max(0, c.first - 3).toFixed(1); $('#edEnd').value = (c.first + 12).toFixed(1); if ($('#edMel').value === '' && Array.isArray(ED.lines)){ const m = melodyAt(ED.lines); if (m != null) $('#edMel').value = m; } }
+  $('#autoStatus').innerHTML = `${ED.source ? '<span style="opacity:.6">Sanat: ' + ED.source + ' · </span>' : ''}Ehdotus ${candIdx+1}/${CAND.length}: <b>”${esc(c.words.join(' '))}”</b> – ${c.hard ? 'säkeistöstä (vaikeampi)' : 'toistuu ' + c.count + ' kertaa'}${ED.synced ? ', pätkä ajoitettu kohtaan ' + fmtT(c.first) : ''}.`;
+  $('#autoNext').disabled = CAND.length < 2; renderChips(); renderFive();
+}
+function recomputeCands(apply){
+  const lines = ED.lines || $('#edLyrics').value.split(/\r?\n/).filter(x=>x.trim()).map(x => ({ t:0, text:x }));
+  const N = ED.s.words.length, ttl = $('#edTitle').value, easy = avoidTitle(findPhrases(lines, N), ttl), hard = avoidTitle(findHard(lines, N), ttl);
+  CAND = edDiff === 'hard' ? (hard.length ? hard : easy) : (easy.length ? easy : hard); candIdx = 0;
+  if (!CAND.length){ $('#autoStatus').textContent = 'Toistuvaa rimpsua ei löytynyt – klikkaa sanoituksesta itse ensimmäistä sanaa.'; $('#autoNext').disabled = true; return; }
+  if (apply) applyCand();
+}
+async function autoRun(){
+  const st = $('#autoStatus'), id = ytId($('#edUrl').value);
+  if (id && ED.s.type === 'yt'){
+    ED.s.yt = id; if (!edYt) edYt = makeYt('edYt'); edYt.load(id, +$('#edStart').value, +$('#edEnd').value, false);
+    st.textContent = 'Haetaan kappaleen tietoja YouTubesta…';
+    const m = await fetchYtMeta(id);
+    if (m){ if (!$('#edTitle').value.trim()) $('#edTitle').value = m.title; if (!$('#edArtist').value.trim()) $('#edArtist').value = m.artist; }
+  }
+  const title = $('#edTitle').value.trim(), artist = $('#edArtist').value.trim();
+  if (!$('#edLyrics').value.trim()){
+    if (!title){ st.textContent = 'Anna kappaleen nimi tai YouTube-linkki.'; return; }
+    st.textContent = `Haetaan sanoja: ${artist ? artist + ' – ' : ''}${title}…`;
+    const L = await fetchLyrics(title, artist, src => { st.textContent = `Haetaan sanoja (${src}): ${artist ? artist + ' – ' : ''}${title}…`; });
+    if (!L || L.error){
+      const why = L && L.errors && L.errors.length ? ' Virhe: ' + L.errors.join(', ') + (location.protocol === 'file:' ? ' – avaa peli Kaynnista_peli.bat-tiedostolla.' : '.') : '';
+      st.innerHTML = `Sanoja ei löytynyt (${(L && L.tried || []).join(', ') || '–'}).${esc(why)} <a href="#" id="webSearch"><b>Etsi sanat netistä →</b></a> ja liitä ne tekstikenttään, rimpsu etsitään niistä automaattisesti.`;
+      $('#webSearch').onclick = e => { e.preventDefault(); window.open('https://www.google.com/search?q=' + encodeURIComponent(`${artist} ${title} sanat lyrics`), '_blank', 'noopener'); };
+      $('#edLyrics').focus(); return;
+    }
+    ED.source = L.source;
+    const synced = parseSynced(L.syncedLyrics);
+    ED.synced = synced.length > 0;
+    ED.lines = ED.synced ? synced : (L.plainLyrics || '').split(/\r?\n/).filter(x=>x.trim()).map(x => ({ t:0, text:x }));
+    $('#edLyrics').value = ED.lines.map(l => l.text).join('\n');
+  } else if (!ED.lines){
+    ED.lines = $('#edLyrics').value.split(/\r?\n/).filter(x=>x.trim()).map(x => ({ t:0, text:x })); ED.synced = false;
+  }
+  recomputeCands(true);
+  if (!$('#edHint').value.trim()) fillHint();
+}
+async function fillHint(){ const b = $('#edGenHint'); b.disabled = true; b.textContent = 'Haetaan…';
+  const h = await genHint({ title: $('#edTitle').value.trim(), artist: $('#edArtist').value.trim(), words: ED.s.words, lyrics: $('#edLyrics').value });
+  b.disabled = false; b.textContent = '✨ Uusi vihje';
+  if (h){ $('#edHint').value = h; checkHint(); } else toast('Vihjettä ei löytynyt – kirjoita oma','#E3173E',1600); }
+$('#edGenHint').onclick = fillHint;
+$('#autoRun').onclick = () => autoRun();
+$('#autoNext').onclick = () => { if (!CAND.length) return; candIdx = (candIdx + 1) % CAND.length; applyCand(); };
+$('#autoRedBtn').onclick = () => { ED.s.red = randomRed(ED.s.words.length); renderFive(); renderChips(); };
+$('#edLyrics').addEventListener('input', () => { ED.lines = null; ED.synced = false; ED.source = null; });
+$('#edLyrics').addEventListener('paste', () => setTimeout(() => { if ($('#edLyrics').value.trim().split(/\s+/).length > 12){ ED.source = 'liitetty'; recomputeCands(true); } }, 50));
+$('#edFive').addEventListener('input', e => { const w = e.target.dataset.w; if (w!=null){ ED.s.words[+w] = e.target.value; renderChips(); } });
+$('#edFive').addEventListener('click', e => { const r = e.target.closest('[data-r]'); if (r){ const j=+r.dataset.r; ED.s.red[j]=!ED.s.red[j]; renderFive(); renderChips(); } });
+function closeEditor(){ edYt && edYt.stop(); edAudio.stop(); $('#dlg').close(); }
+$('#dlgClose').onclick = closeEditor; $('#dlgCancel').onclick = closeEditor;
+$('#dlg').addEventListener('cancel', () => { edYt && edYt.stop(); edAudio.stop(); });
+$('#dlgSave').onclick = async () => {
+  const s = ED.s; s.title=$('#edTitle').value.trim(); s.artist=$('#edArtist').value.trim(); s.hint=$('#edHint').value.trim(); delete s.hint2; s.start=+$('#edStart').value||0; s.end=+$('#edEnd').value||0; s.mel = $('#edMel').value === '' ? null : +$('#edMel').value; s.lyrics=$('#edLyrics').value;
+  if (!s.title){ toast('Anna kappaleen nimi','#E3173E'); return; }
+  if (s.type==='yt' && !s.yt){ const id = ytId($('#edUrl').value); if(!id){ toast('YouTube-linkki puuttuu','#E3173E'); return; } s.yt=id; }
+  if (s.type==='file'){ if (edBlob){ try{ await putAudio(s.id, edBlob); }catch(err){ toast('Tallennus epäonnistui','#E3173E'); return; } } else if (!(await getAudio(s.id))){ toast('Valitse äänitiedosto','#E3173E'); return; } }
+  s.needsCheck = false; s.artistCheck = false;
+  if (ED.idx==null) S.songs.push(s); else S.songs[ED.idx]=s; persist(); renderList(); closeEditor();
+};
+$('#btnAddTop').onclick = () => openEditor(null);
+// ---------- erälisäys: videot ja soittolistat, automaattiset sanat ja rimpsu ----------
+function parseLinks(text){
+  const out = [];
+  text.split(/[\s,]+/).filter(Boolean).forEach(u => {
+    const list = (u.match(/[?&]list=([\w-]+)/) || [])[1], vid = ytId(u);
+    if (list && (!vid || /\/playlist/.test(u)) && !/^RD/.test(list)) out.push({ type:'list', id:list });
+    else if (vid) out.push({ type:'video', id:vid });
+  });
+  return out;
+}
+async function autoSong(id, hint){
+  let N = +S.settings.boxes === 6 ? 6 : 5;
+  let meta = null;
+  if (hint && hint.title) meta = parseYtMeta({ title: hint.title, author_name: hint.author ? hint.author + (/ - /.test(hint.title) ? '' : ' - Topic') : '' });
+  if (!meta || !meta.title) meta = await fetchYtMeta(id) || { title:'', artist:'' };
+  const song = { id:'s' + Date.now().toString(36) + Math.random().toString(36).slice(2,6), title: meta.title || id, artist: meta.artist || '', type:'yt', yt:id, start:0, end:20,
+    lyrics:'', words:Array(N).fill(''), red:Array(N).fill(false), auto:true, needsCheck:true };
+  const L = await lyricsWithFallback(song, hint && hint.title);
+  if (!L || L.error){ song.hint = await genHint(song); return { song, status:'Sanoja ei löytynyt' }; }
+  const synced = parseSynced(L.syncedLyrics);
+  const lines = synced.length ? synced : (L.plainLyrics || '').split(/\r?\n/).filter(x => x.trim()).map(x => ({ t:0, text:x }));
+  song.lyrics = lines.map(l => l.text).join('\n');
+  const diff = S.settings.diff === 'mix' ? (Math.random() < .5 ? 'easy' : 'hard') : S.settings.diff;
+  const c = bestPhrase(lines, song.title, diff, S.settings.boxes === 'auto' ? 'auto' : +S.settings.boxes);
+  if (!c) return { song, status:'Rimpsua ei löytynyt' };
+  N = c.words.length;
+  song.words = c.words.slice(0, N);
+  song.red = S.settings.autoRed ? randomRed(N) : Array(N).fill(false);
+  if (synced.length){ song.start = +Math.max(0, c.first - 3).toFixed(1); song.end = +(c.first + 12).toFixed(1); song.mel = melodyAt(synced); }
+  song.needsCheck = false;
+  if (!song.hint) song.hint = await genHint(song);
+  return { song, status: (c.hard ? 'Säkeistö' : 'Kertosäe') + (synced.length ? '' : ' · pätkä ajoittamatta') };
+}
+
+// ---------- automaattinen nippelitietovihje Wikipediasta ----------
+async function wikiQ(params){ const u = 'https://fi.wikipedia.org/w/api.php?format=json&origin=*&' + new URLSearchParams(params); const r = await fetch(u); if (!r.ok) throw 0; return r.json(); }
+async function wikiText(title){
+  try{ const d = await wikiQ({ action:'query', redirects:1, prop:'extracts', explaintext:1, titles:title });
+    const pg = Object.values(d.query.pages)[0]; return pg && pg.extract ? { title: pg.title, text: pg.extract } : null; }catch(e){ return null; }
+}
+const MUSIC_RE = /laulaja|yhtye|muusikko|räppäri|artisti|bändi|duo|lauluntekijä|kappale|single|levy|albumi|yhtyeen|trio/i;
+function hintSentences(text, names){
+  const body = text.split(/\n==[^=]/)[0] + '\n' + text.split(/\n==[^=]/).slice(1).join('\n').split(/\n== *(Lähteet|Viitteet|Aiheesta muualla|Kirjallisuutta|Diskografia|Albumit|Singlet)/)[0];
+  return body.replace(/\s*\([^)]*\)/g, '').split(/\n+/).filter(l => !/^=/.test(l)).join(' ')
+    .split(/(?<=[a-zåäö0-9\)"”][.!])\s+(?=[A-ZÅÄÖ])/).map(x => x.trim()).filter(x => x.length >= 35 && x.length <= 170)
+    .map(x => { let y = x; names.forEach((n, i) => { if (n.length < 3) return; y = y.replace(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(:n|:ssa|:sta|:lle|:lta|in|n|ssa|sta|lle|lta|lla)?(?![a-zåäö])', 'g'), (m, suf) => {
+      const f = (suf || '').replace(':', ''), t = i === 0;
+      if (/^(n|in)$/.test(f)) return t ? 'tämän esittäjän' : 'esittäjän';
+      if (f === 'lle') return t ? 'tälle esittäjälle' : 'esittäjälle';
+      if (f === 'lta' || f === 'sta') return t ? 'tältä esittäjältä' : 'esittäjältä';
+      if (f === 'ssa' || f === 'lla') return t ? 'tällä esittäjällä' : 'esittäjällä';
+      return t ? 'tämä esittäjä' : 'esittäjä'; }); }); return y.charAt(0).toUpperCase() + y.slice(1); });
+}
+async function genHint(song){
+  if (!song || !song.title) return '';
+  const names = [song.artist || ''].concat((song.artist || '').split(/\s+&\s+|\s+ja\s+|,\s*/), (song.artist || '').split(/\s+/)).filter(n => n && n.length >= 3 && /^[A-ZÅÄÖ0-9]/.test(n));
+  const cands = [];
+  const add = (txt, bonus) => hintSentences(txt, names).forEach((x, i) => {
+    if (hintClashes(x, song.title, song.words, song.lyrics).length) return;
+    if (/[«»]|https?:/.test(x)) return;
+    let sc = bonus - (i === 0 ? 1 : 0);
+    if (/voitti|palkit|tunnetaan|euroviisu|ääni|myi|platina|kulta|perusti|kotoisin|oikea nimi|ensimmäi|ainoa|näytteli|esiintyi|edusti|levytti|sävelsi|sanoitti|nousi|listaykkönen|ykköse/i.test(x)) sc += 2;
+    if (/\d{4}/.test(x)) sc += 1;
+    if (!/esittäjä|yhtye|laulaja|kappale|levy|albumi/i.test(x)) sc -= 1;
+    cands.push({ x, sc });
+  });
+  try{
+    const sr = await wikiQ({ action:'query', list:'search', srlimit:5, srsearch: song.title + ' ' + (song.artist || '') });
+    const titles = (sr.query && sr.query.search || []).map(h => h.title);
+    const nt = stem(song.title.split(/\s+/)[0] || '');
+    const songPage = titles.find(t => stem(t.split(/\s+/)[0] || '') === nt && /kappale|single|\(/.test(t + ' ' + ((sr.query.search.find(h => h.title === t) || {}).snippet || '')));
+    if (songPage){ const w = await wikiText(songPage); if (w && MUSIC_RE.test(w.text)) add(w.text, 2); }
+    let art = song.artist ? await wikiText(song.artist) : null;
+    if ((!art || !MUSIC_RE.test(art.text.slice(0, 400))) && song.artist){ const t2 = titles.find(t => sameArtist(t, song.artist)); art = t2 ? await wikiText(t2) : null; }
+    if ((!art || !MUSIC_RE.test(art.text.slice(0, 400))) && song.artist){ art = await wikiText(song.artist + ' (yhtye)') || await wikiText(song.artist + ' (laulaja)'); }
+    if (art && MUSIC_RE.test(art.text.slice(0, 600))) add(art.text, 0);
+  }catch(e){}
+  cands.sort((a, b) => b.sc - a.sc);
+  const top = cands.slice(0, 3);
+  return top.length ? top[Math.floor(Math.random() * top.length)].x : '';
+}
+// useampi hakutapa: siivottu otsikko, osat kumpaankin järjestykseen; löydetty nimi ja esittäjä LRCLIBistä
+const normArtist = a => (a || '').toLowerCase().replace(/\s+(feat\.?|ft\.?|featuring)\s.*$/,'').replace(/\b(the|and|ja)\b|&|[^a-z0-9åäö]/g,'');
+const sameArtist = (a, b) => { const x = normArtist(a), y = normArtist(b); return !!x && !!y && (x.includes(y) || y.includes(x)); };
+async function lyricsWithFallback(song, rawTitle){
+  let L = await fetchLyrics(song.title, song.artist);
+  if (L && !L.error) return L;
+  const ct = cleanTitle(song.title);
+  if (ct && ct !== song.title){ L = await fetchLyrics(ct, song.artist); if (L && !L.error){ song.title = L.trackName || ct; return L; } }
+  const raw = cleanTitle(rawTitle || song.title), tries = [];
+  const parts = raw.split(/\s*[-–]\s*/).filter(Boolean);
+  if (parts.length >= 2){ tries.push([parts.slice(1).join(' '), parts[0]]); tries.push([parts[0], parts.slice(1).join(' ')]); }
+  tries.push([raw, '']);
+  if (song.artist && !raw.toLowerCase().includes(song.artist.toLowerCase())) tries.push([raw, song.artist]);
+  for (const [t, a] of tries){
+    L = await fetchLyrics(t, a);
+    if (L && !L.error){ if (L.trackName) song.title = L.trackName; if (L.artistName && !sameArtist(L.artistName, song.artist)){ song.artistCheck = true; song.artistWas = song.artist; song.artist = L.artistName; } return L; }
+  }
+  return L;
+}
+async function retryChecks(){
+  const list = S.songs.filter(x => x.needsCheck && x.type === 'yt'); if (!list.length){ toast('Ei tarkistettavia','#1FCB74'); return; }
+  $('#batchLog').style.display = ''; let fixed = 0;
+  for (const sng of list){
+    const N = sng.words.length || 5;
+    const L = await lyricsWithFallback(sng, sng.title);
+    if (!L || L.error){ logLine((sng.artist ? sng.artist + ' – ' : '') + sng.title, 'warn', 'Ei vieläkään'); continue; }
+    const synced = parseSynced(L.syncedLyrics), lines = synced.length ? synced : (L.plainLyrics || '').split(/\r?\n/).filter(x => x.trim()).map(x => ({ t:0, text:x }));
+    const diff = S.settings.diff === 'mix' ? (Math.random() < .5 ? 'easy' : 'hard') : S.settings.diff;
+    const easy = avoidTitle(findPhrases(lines, N), sng.title), hard = avoidTitle(findHard(lines, N), sng.title), c = diff === 'hard' ? (hard[0] || easy[0]) : (easy[0] || hard[0]);
+    sng.lyrics = lines.map(l => l.text).join('\n');
+    if (c){ sng.words = c.words.slice(0, N); sng.red = S.settings.autoRed ? randomRed(N) : Array(N).fill(false); if (synced.length){ sng.start = +Math.max(0, c.first - 3).toFixed(1); sng.end = +(c.first + 12).toFixed(1); } sng.needsCheck = false; fixed++; }
+    logLine(sng.artist + ' – ' + sng.title, c ? 'ok' : 'warn', c ? 'Löytyi' : 'Rimpsua ei löytynyt');
+    persist();
+  }
+  renderList(); $('#batchInfo').textContent = `Uudelleenhaku valmis: ${fixed} / ${list.length} korjattu.`;
+}
+let batchStop = false;
+function logLine(title, cls, txt){ const el = document.createElement('div'); el.innerHTML = `<b></b><span class="${cls}"></span>`; el.querySelector('b').textContent = title; el.querySelector('span').textContent = txt; $('#batchLog').prepend(el); return el; }
+async function quickAdd(){
+  const raw = $('#quickUrl').value.trim(), links = parseLinks(raw);
+  if (!links.length){ toast('Liitä YouTube-linkki','#E3173E'); return; }
+  if (links.length === 1 && links[0].type === 'video'){ openEditor(null, raw.split(/\s+/)[0]); $('#quickUrl').value = ''; return; }
+  batchStop = false; $('#batchLog').style.display = ''; $('#batchStop').style.display = ''; $('#quickBtn').disabled = true;
+  const info = $('#batchInfo'), queue = [];
+  for (const l of links){
+    if (l.type === 'video'){ queue.push({ id:l.id }); continue; }
+    info.textContent = 'Haetaan soittolistaa…';
+    try{ const r = await fetch('/api/playlist?list=' + encodeURIComponent(l.id)); if (!r.ok) throw 0; const d = await r.json(); d.items.forEach(it => queue.push(it)); logLine('Soittolista: ' + d.items.length + ' biisiä', 'ok', d.source === 'html' ? 'enintään 100' : 'koko lista'); }
+    catch(e){ logLine('Soittolista ' + l.id, 'err', SERVER ? 'Haku epäonnistui' : 'Vaatii pelipalvelimen'); }
+  }
+  const have = new Set(S.songs.filter(x => x.yt).map(x => x.yt)), seen = new Set(); let done = 0, added = 0, check = 0;
+  const work = queue.filter(it => { if (have.has(it.id) || seen.has(it.id)){ return false; } seen.add(it.id); return true; });
+  const skipped = queue.length - work.length; if (skipped) logLine(skipped + ' biisiä oli jo kirjastossa', 'skip', 'ohitettu');
+  const next = async () => {
+    while (work.length && !batchStop){
+      const it = work.shift();
+      try{
+        const { song, status } = await autoSong(it.id, it);
+        S.songs.push(song); added++; if (song.needsCheck) check++;
+        logLine((song.artist ? song.artist + ' – ' : '') + song.title, song.needsCheck ? 'warn' : 'ok', status);
+        persist(); if (added % 5 === 0) renderList();
+      }catch(e){ logLine(it.title || it.id, 'err', 'Virhe'); }
+      done++; info.textContent = `Lisätään… ${done} / ${done + work.length}`;
+    }
+  };
+  await Promise.all([next(), next(), next()]);
+  renderList(); $('#quickBtn').disabled = false; $('#batchStop').style.display = 'none'; $('#quickUrl').value = '';
+  info.textContent = `Valmis: ${added} lisätty${check ? `, ${check} tarkistettavaa (merkitty oranssilla)` : ''}${skipped ? `, ${skipped} oli jo` : ''}.`;
+}
+$('#quickBtn').onclick = quickAdd; $('#batchStop').onclick = () => { batchStop = true; }; $('#batchRetry').onclick = retryChecks;
+$('#quickUrl').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) quickAdd(); });
+
+/* ============================================================
+   PELI
+   ============================================================ */
+let G = { order:[], pos:0, active:0, scores:[0,0], open:[false,false,false,false,false], solved:false, finished:false };
+const hist = [];
+let gYt=null, gAudio=makeAudio($('#aud'));
+const bc = ('BroadcastChannel' in window) ? new BroadcastChannel('lataamo-sanaruudut') : null;
+const IS_SCREEN = new URLSearchParams(location.search).get('view') === 'screen';
+let screenOpen = false;
+
+function ptsTable(){ const a = String(S.settings.pts).split(/[,;\s]+/).filter(x=>x!=='').map(Number).filter(n=>!isNaN(n)); while(a.length<7) a.push(a[a.length-1]||0); return a.slice(0,7); }
+const song = () => S.songs[G.order[G.pos]];
+const openCount = () => G.open.filter(Boolean).length;
+// 4–6 ruutua: arvo alkaa sitä alempaa mitä vähemmän sanoja; 7–9 ruutua: taulukko venytetään koko rivin mittaiseksi
+const curValue = () => { const n = nWords(song()), o = openCount(); return ptsTable()[n <= 6 ? o + (6 - n) : Math.round(o * 6 / n)]; };
+const tName = i => i ? S.settings.t2 : S.settings.t1;
+function snap(){ hist.push(JSON.stringify(G)); if (hist.length > 60) hist.shift(); }
+function saveGame(){ store.save(LS_GAME, G); }
+
+function showGame(){ document.getElementById('setup').style.display='none'; $('#game').style.display='block'; window.scrollTo(0,0); }
+function startGame(){
+  const playable = S.songs.map((s,i)=>i).filter(i => complete(S.songs[i]));
+  if (!playable.length){ toast('Lisää biisi, jossa on 5 sanaa','#E3173E',2000); return; }
+  G = { order:playable, pos:0, active:0, scores:[0,0], open:[false,false,false,false,false], solved:false, finished:false };
+  if (S.settings.shuffle) G.order.sort(()=>Math.random()-.5);
+  { const c = +S.settings.count; if (c > 0) G.order = G.order.slice(0, c); }
+  hist.length = 0; showGame(); newRound(); splash();
+}
+function resumeGame(){ const g = store.load(LS_GAME); if (!g) return; G = g; G.order = G.order.filter(i => S.songs[i]); if (!G.order.length) return startGame(); hist.length=0; showGame(); render(true); if (G.solved) $('#playerWrap').classList.add('unveil'); }
+// tunnarivideo korvaa aloitusruudun; jos videota ei ole tai tunnari on pois päältä, näytetään vanha aloitusruutu
+let introCloser = null;
+function playIntro(muted){
+  const el = $('#intro'), v = $('#introVid');
+  return new Promise(async res => {
+    if (!v) return res(false);
+    if (v.error || v.readyState < 2){ try{ v.load(); }catch(e){} await new Promise(r => { const t = setTimeout(r, 2500); v.addEventListener('loadeddata', () => { clearTimeout(t); r(); }, { once:true }); }); }
+    if (v.error || v.readyState < 2) return res(false);
+    let done = false;
+    const close = () => { if (done) return; done = true; introCloser = null; v.pause(); el.classList.remove('show'); document.removeEventListener('keydown', onKey, true); v.onended = null; if (!IS_SCREEN) broadcast({ intro:false }); res(true); };
+    const onKey = e => { if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); close(); } else if (el.classList.contains('show')) e.stopPropagation(); };
+    introCloser = close;
+    v.muted = !!muted; v.currentTime = 0; el.classList.add('show');
+    v.onended = close; v.onerror = () => { if (!done){ done = true; el.classList.remove('show'); res(false); } };
+    v.play().catch(() => { if (!muted){ v.muted = true; v.play().catch(()=>{}); } });
+    if (!IS_SCREEN){ document.addEventListener('keydown', onKey, true); broadcast({ intro:true }); }
+    setTimeout(close, 30000);
+  });
+}
+async function splash(){
+  if (S.settings.jingle && await playIntro(false)) return;
+  oldSplash();
+}
+function oldSplash(){
+  const el = $('#splash'); el.classList.add('show'); playJingle(); broadcast({ splash:true });
+  const close = () => { el.classList.remove('show'); stopJingle(); document.removeEventListener('keydown', close, true); el.removeEventListener('click', close); broadcast({ splash:false }); };
+  el.addEventListener('click', close); setTimeout(()=>document.addEventListener('keydown', close, true), 50); setTimeout(close, 6500);
+}
+function newRound(){
+  stopAll(); stopTimer(); revealTimers.forEach(clearTimeout); revealTimers = [];
+  G.open = Array(nWords(song())).fill(false); G.solved=false; G.missAll=0;
+  $('#playerWrap').classList.remove('unveil');
+  const s = song(); if (s && s.type==='yt' && !NO_MUSIC){ if(!gYt) gYt=makeYt('yt'); gYt.load(s.yt,s.start,s.end,false); }
+  render(true);
+}
+let shown = [0,0];
+function countTo(el, from, to){ if (from===to){ el.textContent = to; return; } const t0 = performance.now(), d = 700; const step = now => { const k = Math.min(1,(now-t0)/d), e = 1-Math.pow(1-k,3); el.textContent = Math.round(from+(to-from)*e); if (k<1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+function render(fresh){
+  const s = song(); if (!s) return;
+  if (!IS_SCREEN){ $('#hcSong').innerHTML = esc(s.title) + (s.artist ? '<small>' + esc(s.artist) + '</small>' : ''); $('#hcHint').textContent = s.hint ? 'Vihje: ' + s.hint : ''; }
+  applyTitle();
+  $('#n0').textContent = S.settings.t1; $('#n1').textContent = S.settings.t2;
+  [0,1].forEach(i => { countTo($('#s'+i), shown[i], G.scores[i]); shown[i] = G.scores[i]; });
+  $('#team0').classList.toggle('active', G.active===0 && !G.solved); $('#team1').classList.toggle('active', G.active===1 && !G.solved);
+  $('#val').textContent = curValue(); $('#valBtn').textContent = curValue();
+  $('#songCounter').textContent = `Biisi ${G.pos+1} / ${G.order.length}`;
+  if (fresh || $('#boxes').children.length !== G.open.length) buildBoxes(G.open.length);
+  const peek = !IS_SCREEN && screenOpen;
+  [...$('#boxes').children].forEach((el,j)=>{
+    el.classList.toggle('open', G.open[j]);
+    const back = el.querySelector('.back');
+    back.querySelector('.word').textContent = G.open[j] ? s.words[j] : '';
+    requestAnimationFrame(fitWords);
+    back.classList.toggle('redbg', G.open[j] && !!s.red[j]);
+    back.querySelector('.flag').textContent = G.open[j] && s.red[j] ? 'VUORO VAIHTUU' : '';
+    const pk = el.querySelector('.peek'); pk.textContent = peek ? s.words[j] : ''; pk.classList.toggle('r', !!s.red[j]);
+  });
+  $('#answer').innerHTML = G.solved ? `<div class="reveal"><div class="eyebrow">Biisi oli</div><div class="t">${esc(s.title)}</div>${s.artist?`<div class="a">${esc(s.artist)}</div>`:''}</div>` : '';
+  $('#btnCorrect').disabled = G.solved; $('#btnWrong').disabled = G.solved; $('#btnSolve').disabled = G.solved;
+  $('#btnUndo').disabled = !hist.length;
+  $('#btnNext').firstChild.textContent = G.pos+1 >= G.order.length ? 'Tulokset 🏆 ' : 'Seuraava → ';
+  { const e = $('#btnEnd'); if (e) e.style.display = G.finished || G.pos+1 >= G.order.length ? 'none' : ''; }
+  if (LYR_MODE) setLyr(lyrNow());
+  saveGame(); broadcast();
+}
+// sana pysyy yhdellä rivillä: fonttia pienennetään, kunnes se mahtuu ruutuun
+function fitWords(){
+  document.querySelectorAll('.box .back .word').forEach(w => {
+    w.style.fontSize = '';
+    if (!w.textContent) return;
+    const box = w.parentElement, max = box.clientWidth - 24;
+    let fs = parseFloat(getComputedStyle(w).fontSize), guard = 0;
+    while (w.scrollWidth > max && fs > 10 && guard++ < 60){ fs *= 0.94; w.style.fontSize = fs + 'px'; }
+  });
+}
+window.addEventListener('resize', () => fitWords());
+function buildBoxes(n){
+  n = n || 5; $('#boxes').style.gridTemplateColumns = `repeat(${n},1fr)`; $('#boxes').classList.toggle('six', n === 6); $('#boxes').classList.toggle('many', n >= 7);
+  $('#boxes').innerHTML = [...Array(n).keys()].map(j=>`<div class="box" data-b="${j}">
+    <div class="face front"><div class="num">${j+1}</div><div class="eyebrow">Sana</div><div class="peek"></div></div>
+    <div class="face back"><div class="n">${j+1}</div><div class="word"></div><div class="flag"></div></div></div>`).join('');
+}
+function reveal(j){
+  if (G.open[j] || G.solved) return;
+  snap(); stopTimer(); G.open[j] = true;
+  const s = song();
+  if (s.red[j]){ sfx.red(); render(); setTimeout(()=>{ G.active = 1-G.active; toast('Vuoro vaihtuu!','#E3173E'); render(); startTimer(); }, 700); }
+  else { sfx.reveal(); render(); startTimer(); }
+  if (openCount()===G.open.length) setTimeout(()=>toast('Kaikki ruudut auki!','#FF5500'), 1000);
+}
+function correct(){ if (G.solved) return; snap(); stopTimer(); const v = curValue(); G.scores[G.active] += v; G.solved = true; sfx.correct(); toast(`+${v} ${tName(G.active)}`,'#1FCB74',1600); confetti(G.active ? '#FF5500' : '#A224FF'); revealAll(); }
+function wrong(){ if (G.solved) return; snap(); stopTimer(); sfx.wrong();
+  // kaikki ruudut auki: kumpikin joukkue saa yhden arvauksen, sitten biisi ja sanat näytetään ilman pisteitä
+  if (openCount()===G.open.length && (G.missAll = (G.missAll||0) + 1) >= 2){ toast('Kumpikaan ei saanut pisteitä','#E3173E',1800); G.solved = true; revealAll(); return; }
+  G.active = 1-G.active; toast('Väärin – vuoro vaihtuu','#E3173E'); render(); }
+function solve(){ if (G.solved) return; snap(); stopTimer(); G.solved = true; revealAll(); }
+// luukut kääntyvät yksi kerrallaan vasemmalta oikealle, sitten soi pätkä
+let revealTimers = [];
+function revealAll(){
+  revealTimers.forEach(clearTimeout); revealTimers = [];
+  render();
+  const closed = G.open.map((o,j) => o ? -1 : j).filter(j => j >= 0), STEP = 520, START = 900;
+  closed.forEach((j,k) => revealTimers.push(setTimeout(() => { if (!G.solved) return; G.open[j] = true; sfx.reveal(); render(); }, START + k * STEP)));
+  revealTimers.push(setTimeout(() => { if (!G.solved) return; $('#playerWrap').classList.add('unveil'); if (S.settings.autoplay) play(); }, START + closed.length * STEP + 500));
+}
+function undo(){ if (!hist.length) return; stopTimer(); revealTimers.forEach(clearTimeout); revealTimers = []; const wasSolved = G.solved; G = JSON.parse(hist.pop()); if (wasSolved && !G.solved){ stopAll(); $('#playerWrap').classList.remove('unveil'); } render(); toast('Kumottu','#FC65DF',800); }
+const LONG_EXTRA = 25, MEL_LEN = 4;
+// ratkaisun jälkeen pätkä soi pidempään (loppu + 25 s)
+function play(){ if (NO_MUSIC) return; const s=song(); if(!s) return; const en = G && G.solved ? (+s.end||+s.start+15) + LONG_EXTRA : s.end;
+  if (s.type==='yt'){ if(!gYt) gYt=makeYt('yt'); gYt.load(s.yt,s.start,en,true); } else gAudio.load(s.id,s.start,en,true); }
+// melodiavihje: lyhyt pätkä kohdasta, jossa ei lauleta (intro tai soolo)
+function melodyAt(lines){
+  if (!lines || !lines.length) return null;
+  if (lines[0].t >= 6) return +(lines[0].t - 5).toFixed(1);
+  for (let k = 0; k < lines.length - 1; k++){ const a = lines[k].t + 6; if (lines[k+1].t - 1 - a >= MEL_LEN) return +a.toFixed(1); }
+  return null;
+}
+function playMelody(){ if (NO_MUSIC) return; const s=song(); if(!s) return;
+  if (s.mel == null || s.mel === ''){ toast('Tälle biisille ei ole melodiavihjettä','#E3173E',1600); return; }
+  const st = +s.mel, en = st + MEL_LEN;
+  if (s.type==='yt'){ if(!gYt) gYt=makeYt('yt'); gYt.load(s.yt,st,en,true); } else gAudio.load(s.id,st,en,true); }
+function stopAll(){ gYt && gYt.stop(); gAudio.stop(); }
+function next(){ if (G.pos+1 >= G.order.length){ finish(); return; } snap(); G.pos++; G.active = 1-G.active; newRound(); sfx.turn(); }
+function finish(){
+  stopAll(); stopTimer(); clearTimeout(toastT); $('#toast').classList.remove('show'); G.finished = true; G.solved = true; render();
+  const [a,b] = G.scores, tie = a===b, w = a>b ? 0 : 1;
+  $('#finalTitle').innerHTML = tie ? 'Tasapeli!' : `<span class="grad-text">${esc(tName(w))}</span><br>voitti!`;
+  $('#finalScores').innerHTML = [0,1].map(i=>`<div><div class="nm" style="color:${i?'var(--t2)':'var(--t1)'}">${esc(tName(i))}</div><div class="s">${G.scores[i]}</div></div>`).join('');
+  $('#final').classList.add('show'); confetti(); setTimeout(()=>confetti(), 600); playJingle();
+  store.save(LS_GAME, G); broadcast({ final:{ title:$('#finalTitle').innerHTML, scores:$('#finalScores').innerHTML } });
+}
+/* aikaraja */
+let timerT=null, timerEnd=0;
+function startTimer(){
+  const sec = +S.settings.timer || 0; if (!sec || G.solved) return;
+  stopTimer(); timerEnd = performance.now() + sec*1000; $('#timer').classList.add('on'); let lastS = -1;
+  const tick = () => { const left = Math.max(0, timerEnd - performance.now()), k = left/(sec*1000), s = Math.ceil(left/1000);
+    $('#timerBar').style.transform = `scaleX(${k})`; $('#timerNum').textContent = s; $('#timer').classList.toggle('low', s<=5);
+    if (s !== lastS){ lastS = s; if (s<=5 && s>0) sfx.tick(); broadcast({ timer:{ k, s, low:s<=5 } }); }
+    if (left <= 0){ stopTimer(); sfx.buzz(); toast('Aika loppui!','#E3173E'); if (S.settings.timerSwitch && !G.solved){ snap(); G.active = 1-G.active; render(); } return; }
+    timerT = requestAnimationFrame(tick); };
+  timerT = requestAnimationFrame(tick);
+}
+function stopTimer(){ cancelAnimationFrame(timerT); timerT=null; $('#timer').classList.remove('on','low'); broadcast({ timer:null }); }
+/* konfetti */
+function confetti(color){
+  const c = $('#confetti'), x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+  const cols = color ? [color,'#ffffff','#FC65DF'] : ['#FF5500','#A224FF','#FC65DF','#F39F7D','#ffffff'];
+  const P = Array.from({length:170},()=>({ x:innerWidth/2+(Math.random()-.5)*200, y:innerHeight*.45, vx:(Math.random()-.5)*18, vy:-Math.random()*17-5, r:Math.random()*360, vr:(Math.random()-.5)*14, w:6+Math.random()*8, h:8+Math.random()*12, c:cols[Math.random()*cols.length|0] }));
+  let f = 0; (function loop(){ x.clearRect(0,0,c.width,c.height); P.forEach(p=>{ p.vy+=.45; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; x.save(); x.translate(p.x,p.y); x.rotate(p.r*Math.PI/180); x.fillStyle=p.c; x.fillRect(-p.w/2,-p.h/2,p.w,p.h); x.restore(); }); if (++f < 170) requestAnimationFrame(loop); else x.clearRect(0,0,c.width,c.height); })();
+}
+let toastT=null;
+function toast(msg,color='#FC65DF',ms=1200){ const t=$('#toast'); t.textContent=msg; t.style.color=color; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); if(!IS_SCREEN && bc) bc.postMessage({ toast:[msg,color,ms] }); }
+
+/* ============================================================
+   Yleisönäyttö
+   ============================================================ */
+function broadcast(extra){
+  if (IS_SCREEN || !bc) return;
+  if (extra && !('state' in extra) && Object.keys(extra).some(k => k!=='state')) { bc.postMessage(extra); return; }
+  const s = song(); if (!s) return;
+  bc.postMessage({ state:{ t1:S.settings.t1, t2:S.settings.t2, title:S.settings.title, scores:G.scores, active:G.active, solved:G.solved, val:curValue(),
+    open:G.open, words:s.words.map((w,j)=>G.open[j]?w:''), red:s.red.map((r,j)=>G.open[j]&&r), answer:G.solved?{t:s.title,a:s.artist}:null, counter:`Biisi ${G.pos+1} / ${G.order.length}`, lyr: LYR_MODE ? lyrNow() : '' } });
+}
+function screenMode(){
+  document.body.classList.add('screen-mode'); showGame(); buildBoxes(5);
+  $('#answer').innerHTML = '<div class="eyebrow" style="opacity:.5">Odotetaan juontajaa…</div>';
+  let prevOpen = [];
+  bc && bc.addEventListener('message', ({data}) => {
+    if (data.toast){ const [m,c,ms]=data.toast; const t=$('#toast'); t.textContent=m; t.style.color=c; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
+    if ('splash' in data) $('#splash').classList.toggle('show', !!data.splash);
+    if ('intro' in data){ if (data.intro) playIntro(true); else if (introCloser) introCloser(); }
+    if ('timer' in data){ const tm = data.timer; $('#timer').classList.toggle('on', !!tm); if (tm){ $('#timerBar').style.transform=`scaleX(${tm.k})`; $('#timerNum').textContent=tm.s; $('#timer').classList.toggle('low', tm.low); if (tm.low && tm.s>0) sfx.tick(); } }
+    if (data.final){ $('#finalTitle').innerHTML=data.final.title; $('#finalScores').innerHTML=data.final.scores; $('#finalBtns').style.display='none'; $('#final').classList.add('show'); confetti(); }
+    const st = data.state; if (!st) return;
+    $('#final').classList.remove('show');
+    document.querySelectorAll('.titleText').forEach(e=>e.textContent=st.title); document.title = st.title + ' · yleisö';
+    $('#n0').textContent=st.t1; $('#n1').textContent=st.t2;
+    [0,1].forEach(i=>{ countTo($('#s'+i), shown[i], st.scores[i]); shown[i]=st.scores[i]; });
+    $('#team0').classList.toggle('active', st.active===0 && !st.solved); $('#team1').classList.toggle('active', st.active===1 && !st.solved);
+    $('#val').textContent=st.val; $('#songCounter').textContent=st.counter;
+    if ($('#boxes').children.length !== st.open.length){ buildBoxes(st.open.length); prevOpen = []; }
+    [...$('#boxes').children].forEach((el,j)=>{ if (st.open[j] && !prevOpen[j]) (st.red[j]?sfx.red:sfx.reveal)();
+      el.classList.toggle('open', st.open[j]); const back=el.querySelector('.back'); back.querySelector('.word').textContent=st.words[j]; requestAnimationFrame(fitWords); back.classList.toggle('redbg', !!st.red[j]); back.querySelector('.flag').textContent = st.red[j] ? 'VUORO VAIHTUU' : ''; });
+    if (st.solved && !prevOpen.solved) confetti(st.active ? '#FF5500' : '#A224FF');
+    prevOpen = st.open.slice(); prevOpen.solved = st.solved;
+    $('#answer').innerHTML = st.answer ? `<div class="reveal"><div class="eyebrow">Biisi oli</div><div class="t">${esc(st.answer.t)}</div>${st.answer.a?`<div class="a">${esc(st.answer.a)}</div>`:''}</div>` : '';
+    if (LYR_MODE) setLyr(st.lyr || '');
+  });
+  bc && bc.postMessage({ hello:true });
+  setInterval(()=>bc && bc.postMessage({ alive:true }), 3000);
+}
+if (bc && !IS_SCREEN) bc.addEventListener('message', ({data}) => {
+  if (data.hello || data.alive){ const was = screenOpen; screenOpen = true; clearTimeout(window._scrT); window._scrT = setTimeout(()=>{ screenOpen=false; if ($('#game').style.display==='block') render(); }, 7000);
+    if ($('#game').style.display==='block' && (data.hello || !was)) render(); }
+});
+
+/* ============================================================
+   Ohjaimet
+   ============================================================ */
+$('#btnStart').onclick = $('#btnStart2').onclick = () => { ac(); startGame(); };
+$('#navPlay').onclick = e => { e.preventDefault(); ac(); startGame(); };
+$('#btnResume').onclick = () => { ac(); resumeGame(); };
+function endEarly(){ if (G.finished) return; const n = G.pos + (G.solved ? 1 : 0);
+  if (!confirm('Lopetetaanko peli tähän ja lasketaan pisteet? (' + n + ' / ' + G.order.length + ' biisiä pelattu)')) return; snap(); finish(); }
+$('#btnEnd').onclick = endEarly;
+$('#btnBack').onclick = () => { if (!G.finished && !confirm('Lopetetaanko peli? Voit jatkaa sitä myöhemmin etusivulta.')) return; stopAll(); stopTimer(); $('#game').style.display='none'; document.getElementById('setup').style.display='block'; renderList(); };
+$('#btnScreen').onclick = () => window.open(location.pathname + '?view=screen', 'lataamo-bum-screen', 'width=1280,height=760');
+$('#btnFull').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); };
+$('#boxes').addEventListener('click', e => { if (IS_SCREEN) return; const b = e.target.closest('.box'); if (b) reveal(+b.dataset.b); });
+$('#btnCorrect').onclick = correct; $('#btnWrong').onclick = wrong; $('#btnSolve').onclick = solve; $('#btnNext').onclick = next;
+$('#btnPlay').onclick = play; $('#btnMel').onclick = playMelody; $('#btnStop').onclick = stopAll; $('#btnUndo').onclick = undo;
+$('#btnAgain').onclick = () => { $('#final').classList.remove('show'); startGame(); };
+$('#btnHome').onclick = () => { $('#final').classList.remove('show'); stopJingle(); store.del(LS_GAME); $('#game').style.display='none'; document.getElementById('setup').style.display='block'; renderList(); };
+document.querySelectorAll('[data-adj]').forEach(b => b.onclick = () => { snap(); const [t,d] = b.dataset.adj.split(',').map(Number); G.scores[t] += d; render(); });
+document.querySelectorAll('[data-turn]').forEach(b => b.onclick = () => { snap(); G.active = +b.dataset.turn; sfx.turn(); render(); });
+document.addEventListener('keydown', e => {
+  if (IS_SCREEN || $('#game').style.display!=='block' || $('#dlg').open || $('#splash').classList.contains('show') || $('#intro').classList.contains('show')) return;
+  if (e.target.matches('input,textarea')) return;
+  const k = e.key.toLowerCase();
+  if ((e.ctrlKey||e.metaKey) && k==='z'){ e.preventDefault(); undo(); return; }
+  if ($('#final').classList.contains('show')) return;
+  if (/^[1-9]$/.test(k) && +k <= G.open.length) reveal(+k-1);
+  else if (k==='o') correct(); else if (k==='v') wrong(); else if (k==='s') play(); else if (k==='m') playMelody();
+  else if (k==='r') solve(); else if (k==='n') next(); else if (k==='t') endEarly(); else if (k==='f') $('#btnFull').click(); else if (k==='h') $('#hostCard').classList.toggle('hidden');
+  else if (k===' '){ e.preventDefault(); snap(); G.active = 1-G.active; sfx.turn(); render(); }
+});
+
+function refreshSettingsUI(){
+  ['t1','t2','title','timer'].forEach(k => { const el = $('#'+k); if (el) el.value = S.settings[k]; });
+  ['shuffle','autoplay','jingle','timerSwitch','sfx','autoRed'].forEach(k => { const el = $('#'+k); if (el) el.checked = !!S.settings[k]; });
+  renderPts(); renderBoxesSeg(); renderDiffSeg(); applyTitle();
+}
+applyTitle(); renderPts(); renderBoxesSeg(); renderDiffSeg(); renderList();
+
+/* ===== Nettiversio: pelkkä pelaaminen, salattu biisilista ===== */
+var LYR_MODE = true, NO_MUSIC = false;
+// sanat näkyvät, kun biisi on ratkaistu ja kaikki ruudut ovat auki; alkavat avainsanoista
+function lyrNow(){ const s = song(); return s && G.solved && G.open.every(Boolean) ? (s.lyr || '') : ''; }
+function setLyr(t){ const b = $('#lyrBox'); if (!b || b.dataset.t === t) return; b.dataset.t = t;
+  b.innerHTML = t ? t.split('\n').map(l => l.trim() ? '<p>' + esc(l) + '</p>' : '<p class="gap"></p>').join('') : '';
+  clearTimeout(setLyr.t); asStop(); b.classList.remove('show'); document.body.classList.remove('lyr-on');
+  // ruudut näkyvät hetken auki, sitten ne väistyvät sanojen tieltä
+  if (t) setLyr.t = setTimeout(() => { b.classList.add('show'); document.body.classList.add('lyr-on'); b.scrollTop = 0; fitLyr(); }, 2500); }
+// sanalaatikko täyttää vapaan tilan näytön alareunaan (juontajalla ohjainpalkkiin) asti
+function fitLyr(){ const b = $('#lyrBox'); if (!b.classList.contains('show')) return; b.style.maxHeight = '';
+  const dock = !IS_SCREEN && $('.dock'), bottom = dock ? dock.getBoundingClientRect().top : innerHeight;
+  b.style.maxHeight = Math.max(160, bottom - b.getBoundingClientRect().top - 16) + 'px'; }
+addEventListener('resize', () => fitLyr());
+if (LYR_MODE) $('#lyrBox').addEventListener('animationend', () => fitLyr());
+// automaattirullaus juontajalle: sanat liikkuvat laulutahtia, nopeus = sekuntia per rivi
+const AS = { on:false, spl:3, pos:0, last:0, raf:0 };
+try { AS.spl = +localStorage.getItem('bum-lyr-spl') || 3; } catch(e){}
+function asUI(){ const a = $('#lyrAuto'); if (!a) return; a.firstChild.textContent = AS.on ? '❚❚ Pysäytä ' : '▶ Rullaa sanoja ';
+  $('#lyrSpd').textContent = '1 rivi / ' + AS.spl.toFixed(1).replace('.', ',') + ' s'; }
+function asStep(now){ if (!AS.on) return; const b = $('#lyrBox'), dt = Math.min(0.5, (now - AS.last) / 1000); AS.last = now;
+  if (Math.abs(b.scrollTop - AS.pos) > 3) AS.pos = b.scrollTop;   // juontaja selasi käsin: jatketaan siitä
+  const p = b.querySelector('p'), lh = p ? p.getBoundingClientRect().height : 40;
+  AS.pos += lh / AS.spl * dt; b.scrollTop = AS.pos;
+  if (AS.pos >= b.scrollHeight - b.clientHeight - 1){ asStop(); return; }
+  AS.raf = requestAnimationFrame(asStep); }
+function asStart(){ const b = $('#lyrBox'); if (!b.classList.contains('show')) return;
+  if (b.scrollTop >= b.scrollHeight - b.clientHeight - 1) b.scrollTop = 0;
+  AS.on = true; AS.pos = b.scrollTop; AS.last = performance.now(); AS.raf = requestAnimationFrame(asStep); asUI(); }
+function asStop(){ AS.on = false; cancelAnimationFrame(AS.raf); asUI(); }
+function asSpeed(d){ AS.spl = Math.min(8, Math.max(1, Math.round((AS.spl + d) * 2) / 2)); try { localStorage.setItem('bum-lyr-spl', AS.spl); } catch(e){} asUI(); }
+if (LYR_MODE && !IS_SCREEN){
+  asUI();
+  $('#lyrAuto').onclick = () => AS.on ? asStop() : asStart();
+  $('#lyrSlow').onclick = () => asSpeed(+0.5); $('#lyrFast').onclick = () => asSpeed(-0.5);
+  $('#lyrBox').addEventListener('scroll', e => { const b = e.target, m = b.scrollHeight - b.clientHeight; bc && bc.postMessage({ lyrScroll: m > 0 ? b.scrollTop / m : 0 }); });
+  document.addEventListener('keydown', e => { const b = $('#lyrBox'); if (!b.classList.contains('show') || e.target.matches('input,textarea') || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); b.scrollBy({ top: (e.key === 'ArrowDown' ? 1 : -1) * b.clientHeight * 0.4, behavior: 'smooth' }); }
+    else if (e.key.toLowerCase() === 'a'){ e.preventDefault(); AS.on ? asStop() : asStart(); } });
+}
+// yleisönäyttö seuraa juontajan kohtaa suoraan, jotta rullaus näkyy tasaisena
+if (LYR_MODE && IS_SCREEN && bc) bc.addEventListener('message', ({data}) => { if ('lyrScroll' in data){ const b = $('#lyrBox'), m = b.scrollHeight - b.clientHeight; b.scrollTop = data.lyrScroll * m; } });
+const PACK = { salt:'LQ2WE+LdYQyIZzhy7MAcwA==', iv:'0ztEwFRG2YDaiawt', data:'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' };
+const ub = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function unlock(pw){
+  const k0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const k = await crypto.subtle.deriveKey({ name:'PBKDF2', salt:ub(PACK.salt), iterations:250000, hash:'SHA-256' }, k0, { name:'AES-GCM', length:256 }, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv:ub(PACK.iv) }, k, ub(PACK.data));
+  return JSON.parse(new TextDecoder().decode(pt)).songs;
+}
+function renderList(){
+  const n = S.songs.length;
+  $('#songList').innerHTML = '<div class="webinfo"><div class="big grad-text">' + n + '</div><div>biisiä valmiina</div></div>'
+   + '<div class="webinfo keys"><h3>Näppäimet juontajalle</h3><dl>'
+   + (LYR_MODE ? [['1–9','avaa ruutu'],['O','oikein'],['V','väärin']].concat(NO_MUSIC ? [] : [['S','soita biisi'],['M','melodia ilman laulua']], [['R','näytä ratkaisu ja sanat'],['↑ ↓','selaa sanoja'],['A','rullaa sanoja automaattisesti'],['N','seuraava biisi'],['T','lopeta tähän ja näytä tulokset'],['Välilyönti','vaihda vuoro'],['H','piilota vihjekortti'],['F','koko näyttö'],['Ctrl+Z','kumoa']])
+       : [['1–9','avaa ruutu'],['O','oikein'],['V','väärin'],['S','soita pätkä'],['M','melodia ilman laulua'],['R','näytä ratkaisu'],['N','seuraava biisi'],['T','lopeta tähän ja näytä tulokset'],['Välilyönti','vaihda vuoro'],['H','piilota vihjekortti'],['F','koko näyttö'],['Ctrl+Z','kumoa']])
+       .map(([a,b]) => '<dt>' + a + '</dt><dd>' + b + '</dd>').join('') + '</dl></div>';
+  const g = store.load(LS_GAME); $('#btnResume').style.display = g && g.order && g.order.length && !g.finished ? '' : 'none';
+}
+async function webInit(){
+  if (S.settings.count == null) S.settings.count = 0;
+  if (S.settings._webInit == null){ S.settings._webInit = 1; S.settings.shuffle = false; refreshSettingsUI(); persist(); }
+  const ci = $('#count'); ci.value = S.settings.count;
+  ci.addEventListener('input', e => { S.settings.count = Math.max(0, +e.target.value || 0); persist(); });
+  setSaveState('');
+  const gate = $('#gate'), f = $('#gateForm'), inp = $('#gatePw'), err = $('#gateErr');
+  const open = async (pw, quiet) => {
+    try { S.songs = await unlock(pw); try { sessionStorage.setItem('bum-pw', pw); } catch(e){}
+      gate.classList.remove('show'); renderList(); refreshSettingsUI(); $('#count').value = S.settings.count; return true; }
+    catch(e){ if (!quiet){ err.textContent = 'Väärä salasana'; inp.select(); } return false; }
+  };
+  let remembered = null; try { remembered = sessionStorage.getItem('bum-pw'); } catch(e){}
+  if (remembered && await open(remembered, true)) return;
+  gate.classList.add('show'); inp.focus();
+  f.addEventListener('submit', async e => { e.preventDefault(); err.textContent = ''; await open(inp.value, false); });
+}
+if (!IS_SCREEN) webInit();
+if (IS_SCREEN) screenMode();
+</script>
+</body>
+</html>
